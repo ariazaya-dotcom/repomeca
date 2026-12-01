@@ -1,0 +1,186 @@
+
+from flask import current_app
+from Services.dbUtils import serialize_rows, serialize_row
+
+
+class OrdenTrabajoService:
+
+    @staticmethod
+    def show():
+        cursor = current_app.mysql.connection.cursor()
+
+        cursor.execute("""
+            SELECT o.*, m.placa, m.marca, m.modelo,
+                   c.nombres, c.apellidos
+            FROM ordenes_trabajo o
+            INNER JOIN motocicletas m
+                ON o.id_motocicleta = m.id_motocicleta
+            INNER JOIN clientes c
+                ON m.id_cliente = c.id_cliente
+            ORDER BY o.id_orden DESC
+        """)
+
+        data = cursor.fetchall()
+        cursor.close()
+
+        return serialize_rows(data)
+
+    @staticmethod
+    def get_by_id(id_orden):
+        cursor = current_app.mysql.connection.cursor()
+
+        cursor.execute("""
+            SELECT o.*, m.placa, m.marca, m.modelo,
+                   c.nombres, c.apellidos
+            FROM ordenes_trabajo o
+            INNER JOIN motocicletas m
+                ON o.id_motocicleta = m.id_motocicleta
+            INNER JOIN clientes c
+                ON m.id_cliente = c.id_cliente
+            WHERE o.id_orden = %s
+        """, (id_orden,))
+
+        data = cursor.fetchone()
+        cursor.close()
+
+        return serialize_row(data)
+
+    @staticmethod
+    def add(data):
+        campos = ['id_motocicleta', 'descripcion_problema']
+
+        faltantes = [
+            campo for campo in campos
+            if data.get(campo) is None or data.get(campo) == ''
+        ]
+
+        if faltantes:
+            return {
+                "error": "Faltan campos obligatorios",
+                "campos": faltantes
+            }, 400
+
+        cursor = current_app.mysql.connection.cursor()
+
+        try:
+            cursor.execute("""
+                INSERT INTO ordenes_trabajo
+                (id_motocicleta, descripcion_problema, diagnostico,
+                 estado, costo_total)
+                VALUES (%s, %s, %s, 'Pendiente', 0)
+            """, (
+                data['id_motocicleta'],
+                data['descripcion_problema'],
+                data.get('diagnostico')
+            ))
+
+            current_app.mysql.connection.commit()
+
+            return {
+                "mensaje": "Orden de trabajo registrada correctamente",
+                "id_orden": cursor.lastrowid
+            }, 201
+
+        except Exception:
+            current_app.mysql.connection.rollback()
+            return {
+                "error": "No fue posible registrar la orden. Verifique que la motocicleta exista."
+            }, 409
+
+        finally:
+            cursor.close()
+
+    @staticmethod
+    def update(id_orden, data):
+        cursor = current_app.mysql.connection.cursor()
+
+        try:
+            cursor.execute("""
+                SELECT estado
+                FROM ordenes_trabajo
+                WHERE id_orden = %s
+            """, (id_orden,))
+
+            orden = cursor.fetchone()
+
+            if not orden:
+                return {"error": "Orden no encontrada"}, 404
+
+            estado_actual = orden['estado']
+
+            if estado_actual in ('Finalizada', 'Cancelada'):
+                return {
+                    "error": "No se puede modificar una orden finalizada o cancelada"
+                }, 409
+
+            nuevo_estado = data.get('estado', estado_actual)
+
+            if nuevo_estado == 'Finalizada':
+                cursor.execute("""
+                    SELECT COUNT(*) AS cantidad
+                    FROM detalle_servicios
+                    WHERE id_orden = %s
+                """, (id_orden,))
+
+                resultado = cursor.fetchone()
+
+                if resultado['cantidad'] == 0:
+                    return {
+                        "error": "No se puede finalizar una orden sin servicios registrados"
+                    }, 409
+
+            cursor.execute("""
+                UPDATE ordenes_trabajo
+                SET diagnostico = %s,
+                    estado = %s,
+                    fecha_entrega = %s
+                WHERE id_orden = %s
+            """, (
+                data.get('diagnostico'),
+                nuevo_estado,
+                data.get('fecha_entrega'),
+                id_orden
+            ))
+
+            current_app.mysql.connection.commit()
+
+            return {
+                "mensaje": "Orden de trabajo actualizada correctamente"
+            }, 200
+
+        except Exception:
+            current_app.mysql.connection.rollback()
+            return {
+                "error": "No fue posible actualizar la orden"
+            }, 409
+
+        finally:
+            cursor.close()
+
+    @staticmethod
+    def delete(id_orden):
+        cursor = current_app.mysql.connection.cursor()
+
+        try:
+            cursor.execute("""
+                DELETE FROM ordenes_trabajo
+                WHERE id_orden = %s
+            """, (id_orden,))
+
+            if cursor.rowcount == 0:
+                return {"error": "Orden no encontrada"}, 404
+
+            current_app.mysql.connection.commit()
+
+            return {
+                "mensaje": "Orden de trabajo eliminada correctamente"
+            }, 200
+
+        except Exception:
+            current_app.mysql.connection.rollback()
+            return {
+                "error": "No se puede eliminar la orden porque tiene detalles asociados"
+            }, 409
+
+        finally:
+            cursor.close()
