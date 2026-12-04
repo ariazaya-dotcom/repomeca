@@ -67,6 +67,10 @@ def index():
 def get_swagger_json():
     return send_from_directory('.', 'swagger.json')
 
+@app.route('/swagger-taller.json', methods=['GET'])
+def get_swagger_taller_json():
+    return send_from_directory('.', 'swagger_taller.json')
+
 @app.route('/docs', methods=['GET'])
 @app.route('/docs/<path:path>', methods=['GET'])
 def get_swagger_ui(path='index.html'):
