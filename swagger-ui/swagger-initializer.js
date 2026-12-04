@@ -1,9 +1,11 @@
 window.onload = function() {
-  //<editor-fold desc="Changeable Configuration Block">
+  const esDocumentacionTaller = window.location.pathname.endsWith('/docs-taller');
+  const archivoOpenAPI = esDocumentacionTaller
+    ? '../swagger-taller.json'
+    : '../swagger.json';
 
-  // the following lines will be replaced by docker/configurator, when it runs in a docker-container
   window.ui = SwaggerUIBundle({
-    url: "../swagger.json",
+    url: archivoOpenAPI,
     dom_id: '#swagger-ui',
     deepLinking: true,
     presets: [
@@ -15,6 +17,4 @@ window.onload = function() {
     ],
     layout: "StandaloneLayout"
   });
-
-  //</editor-fold>
 };
