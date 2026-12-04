@@ -18,6 +18,6 @@ services:
       - key: MYSQL_DB
         sync: false
       - key: MYSQL_PORT
-        value: "20817"
+        sync: false
       - key: MYSQL_SSL_CA_CERT
         sync: false
