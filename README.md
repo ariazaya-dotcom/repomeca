@@ -70,9 +70,10 @@ python app.py
 La API queda disponible en `http://127.0.0.1:5000`.
 
 - Estado: `GET /`
-- Documentación académica: `/docs` (selecciona la especificación académica).
-- Documentación del taller: `/swagger-taller.json` como especificación OpenAPI.
-- Especificación académica: `/swagger.json`.
+- Documentación académica: `/docs`.
+- Documentación interactiva del taller: `/docs-taller`.
+- Especificación OpenAPI del taller: `/swagger-taller.json`.
+- Especificación OpenAPI académica: `/swagger.json`.
 
 ## Rutas principales del taller
 
