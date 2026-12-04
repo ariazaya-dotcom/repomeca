@@ -1,0 +1,1183 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "RepoMeca — API del taller de motocicletas",
+    "version": "1.0.0",
+    "description": "Documentación de endpoints del taller de motocicletas. Los datos se envían y reciben en JSON."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Servidor actual"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Clientes"
+    },
+    {
+      "name": "Motocicletas"
+    },
+    {
+      "name": "Mecánicos"
+    },
+    {
+      "name": "Servicios"
+    },
+    {
+      "name": "Repuestos"
+    },
+    {
+      "name": "Órdenes de trabajo"
+    },
+    {
+      "name": "Detalles de orden"
+    },
+    {
+      "name": "Consultas"
+    }
+  ],
+  "paths": {
+    "/api/taller/clientes": {
+      "get": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Listar Clientes",
+        "responses": {
+          "200": {
+            "description": "Listado obtenido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Crear registro",
+        "description": "Campos habituales: nombres, apellidos, documento, telefono, correo, direccion",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/clientes/{id_cliente}": {
+      "parameters": [
+        {
+          "name": "id_cliente",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "Registro encontrado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Actualizar registro",
+        "description": "Campos habituales: nombres, apellidos, documento, telefono, correo, direccion",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Actualizar parcialmente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Eliminar registro",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Tiene registros relacionados"
+          }
+        }
+      }
+    },
+    "/api/taller/motocicletas": {
+      "get": {
+        "tags": [
+          "Motocicletas"
+        ],
+        "summary": "Listar Motocicletas",
+        "responses": {
+          "200": {
+            "description": "Listado obtenido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Motocicletas"
+        ],
+        "summary": "Crear registro",
+        "description": "Campos habituales: placa, marca, modelo, cilindraje, color, anio, id_cliente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/motocicletas/{id_motocicleta}": {
+      "parameters": [
+        {
+          "name": "id_motocicleta",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Motocicletas"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "Registro encontrado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Motocicletas"
+        ],
+        "summary": "Actualizar registro",
+        "description": "Campos habituales: placa, marca, modelo, cilindraje, color, anio, id_cliente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Motocicletas"
+        ],
+        "summary": "Actualizar parcialmente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Motocicletas"
+        ],
+        "summary": "Eliminar registro",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Tiene registros relacionados"
+          }
+        }
+      }
+    },
+    "/api/taller/mecanicos": {
+      "get": {
+        "tags": [
+          "Mecánicos"
+        ],
+        "summary": "Listar Mecánicos",
+        "responses": {
+          "200": {
+            "description": "Listado obtenido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Mecánicos"
+        ],
+        "summary": "Crear registro",
+        "description": "Campos habituales: nombres, apellidos, documento, telefono, especialidad, estado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/mecanicos/{id_mecanico}": {
+      "parameters": [
+        {
+          "name": "id_mecanico",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Mecánicos"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "Registro encontrado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Mecánicos"
+        ],
+        "summary": "Actualizar registro",
+        "description": "Campos habituales: nombres, apellidos, documento, telefono, especialidad, estado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Mecánicos"
+        ],
+        "summary": "Actualizar parcialmente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Mecánicos"
+        ],
+        "summary": "Eliminar registro",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Tiene registros relacionados"
+          }
+        }
+      }
+    },
+    "/api/taller/servicios": {
+      "get": {
+        "tags": [
+          "Servicios"
+        ],
+        "summary": "Listar Servicios",
+        "responses": {
+          "200": {
+            "description": "Listado obtenido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Servicios"
+        ],
+        "summary": "Crear registro",
+        "description": "Campos habituales: nombre, descripcion, precio, duracion_estimada, estado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/servicios/{id_servicio}": {
+      "parameters": [
+        {
+          "name": "id_servicio",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Servicios"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "Registro encontrado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Servicios"
+        ],
+        "summary": "Actualizar registro",
+        "description": "Campos habituales: nombre, descripcion, precio, duracion_estimada, estado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Servicios"
+        ],
+        "summary": "Actualizar parcialmente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Servicios"
+        ],
+        "summary": "Eliminar registro",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Tiene registros relacionados"
+          }
+        }
+      }
+    },
+    "/api/taller/repuestos": {
+      "get": {
+        "tags": [
+          "Repuestos"
+        ],
+        "summary": "Listar Repuestos",
+        "responses": {
+          "200": {
+            "description": "Listado obtenido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Repuestos"
+        ],
+        "summary": "Crear registro",
+        "description": "Campos habituales: nombre, descripcion, referencia, precio, stock, stock_minimo, estado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/repuestos/{id_repuesto}": {
+      "parameters": [
+        {
+          "name": "id_repuesto",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Repuestos"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "Registro encontrado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Repuestos"
+        ],
+        "summary": "Actualizar registro",
+        "description": "Campos habituales: nombre, descripcion, referencia, precio, stock, stock_minimo, estado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Repuestos"
+        ],
+        "summary": "Actualizar parcialmente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Repuestos"
+        ],
+        "summary": "Eliminar registro",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Tiene registros relacionados"
+          }
+        }
+      }
+    },
+    "/api/taller/ordenes": {
+      "get": {
+        "tags": [
+          "Órdenes de trabajo"
+        ],
+        "summary": "Listar Órdenes de trabajo",
+        "responses": {
+          "200": {
+            "description": "Listado obtenido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Órdenes de trabajo"
+        ],
+        "summary": "Crear registro",
+        "description": "Campos habituales: id_motocicleta, descripcion_problema, diagnostico, estado, fecha_entrega",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/ordenes/{id_orden}": {
+      "parameters": [
+        {
+          "name": "id_orden",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Órdenes de trabajo"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "Registro encontrado"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Órdenes de trabajo"
+        ],
+        "summary": "Actualizar registro",
+        "description": "Campos habituales: id_motocicleta, descripcion_problema, diagnostico, estado, fecha_entrega",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Órdenes de trabajo"
+        ],
+        "summary": "Actualizar parcialmente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Órdenes de trabajo"
+        ],
+        "summary": "Eliminar registro",
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          },
+          "404": {
+            "description": "No encontrado"
+          },
+          "409": {
+            "description": "Tiene registros relacionados"
+          }
+        }
+      }
+    },
+    "/api/taller/detalle-servicios": {
+      "post": {
+        "tags": [
+          "Detalles de orden"
+        ],
+        "summary": "Agregar servicio a una orden",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id_orden",
+                  "id_servicio",
+                  "id_mecanico",
+                  "cantidad"
+                ],
+                "properties": {
+                  "id_orden": {
+                    "type": "integer"
+                  },
+                  "id_servicio": {
+                    "type": "integer"
+                  },
+                  "id_mecanico": {
+                    "type": "integer"
+                  },
+                  "cantidad": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "observaciones": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Servicio agregado y costo recalculado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia no encontrada"
+          },
+          "409": {
+            "description": "Conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/detalle-servicios/orden/{id_orden}": {
+      "get": {
+        "tags": [
+          "Detalles de orden"
+        ],
+        "summary": "Consultar servicios por orden",
+        "parameters": [
+          {
+            "name": "id_orden",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalles obtenidos"
+          }
+        }
+      }
+    },
+    "/api/taller/detalle-repuestos": {
+      "post": {
+        "tags": [
+          "Detalles de orden"
+        ],
+        "summary": "Agregar repuesto a una orden y descontar inventario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id_orden",
+                  "id_repuesto",
+                  "cantidad"
+                ],
+                "properties": {
+                  "id_orden": {
+                    "type": "integer"
+                  },
+                  "id_repuesto": {
+                    "type": "integer"
+                  },
+                  "cantidad": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Repuesto agregado, inventario y costo actualizados"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia no encontrada"
+          },
+          "409": {
+            "description": "Stock insuficiente o conflicto"
+          }
+        }
+      }
+    },
+    "/api/taller/detalle-repuestos/orden/{id_orden}": {
+      "get": {
+        "tags": [
+          "Detalles de orden"
+        ],
+        "summary": "Consultar repuestos por orden",
+        "parameters": [
+          {
+            "name": "id_orden",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalles obtenidos"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/historial-motocicleta/{id_motocicleta}": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Historial de una motocicleta",
+        "parameters": [
+          {
+            "name": "id_motocicleta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta realizada"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/historial-cliente/{id_cliente}": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Historial de un cliente",
+        "parameters": [
+          {
+            "name": "id_cliente",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta realizada"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/repuestos-orden/{id_orden}": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Repuestos asociados a una orden",
+        "parameters": [
+          {
+            "name": "id_orden",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta realizada"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/mecanicos-orden/{id_orden}": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Mecánicos asociados a una orden",
+        "parameters": [
+          {
+            "name": "id_orden",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta realizada"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/costo-orden/{id_orden}": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Costo total de una orden",
+        "parameters": [
+          {
+            "name": "id_orden",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta realizada"
+          },
+          "404": {
+            "description": "No encontrado"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/ordenes-pendientes": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Listar órdenes pendientes y en proceso",
+        "responses": {
+          "200": {
+            "description": "Consulta realizada"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/motocicletas-pendientes": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Listar motocicletas con órdenes pendientes",
+        "responses": {
+          "200": {
+            "description": "Consulta realizada"
+          }
+        }
+      }
+    },
+    "/api/taller/consultas/servicios-periodo": {
+      "get": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Resumen de servicios por periodo",
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resumen del periodo"
+          },
+          "400": {
+            "description": "Faltan fechas"
+          }
+        }
+      }
+    }
+  }
+}
