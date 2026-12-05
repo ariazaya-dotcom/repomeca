@@ -96,38 +96,59 @@ class MotocicletaService:
     def update(id_motocicleta, data):
         cursor = current_app.mysql.connection.cursor()
 
-        sql = """
-            UPDATE motocicletas
-            SET placa = %s,
-                marca = %s,
-                modelo = %s,
-                cilindraje = %s,
-                color = %s,
-                anio = %s,
-                id_cliente = %s
-            WHERE id_motocicleta = %s
-        """
+        campos_permitidos = [
+            'placa',
+            'marca',
+            'modelo',
+            'cilindraje',
+            'color',
+            'anio',
+            'id_cliente'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            cursor.close()
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
+        asignaciones = ', '.join(
+            f"{campo} = %s" for campo in campos
+        )
+        valores = [data[campo] for campo in campos]
+        valores.append(id_motocicleta)
 
         try:
-            cursor.execute(sql, (
-                data.get('placa'),
-                data.get('marca'),
-                data.get('modelo'),
-                data.get('cilindraje'),
-                data.get('color'),
-                data.get('anio'),
-                data.get('id_cliente'),
-                id_motocicleta
-            ))
+            cursor.execute(f"""
+                UPDATE motocicletas
+                SET {asignaciones}
+                WHERE id_motocicleta = %s
+            """, tuple(valores))
 
             if cursor.rowcount == 0:
+                cursor.execute(
+                    "SELECT id_motocicleta FROM motocicletas WHERE id_motocicleta = %s",
+                    (id_motocicleta,)
+                )
+                motocicleta = cursor.fetchone()
+
+                if motocicleta:
+                    current_app.mysql.connection.commit()
+                    return {
+                        "mensaje": "La motocicleta existe, pero no había cambios para realizar"
+                    }, 200
+
                 current_app.mysql.connection.rollback()
                 return {
-                    "error": "Motocicleta no encontrada o sin cambios"
+                    "error": "Motocicleta no encontrada"
                 }, 404
 
             current_app.mysql.connection.commit()
-
             return {
                 "mensaje": "Motocicleta actualizada correctamente"
             }, 200
@@ -140,7 +161,6 @@ class MotocicletaService:
 
         finally:
             cursor.close()
-
     @staticmethod
     def delete(id_motocicleta):
         cursor = current_app.mysql.connection.cursor()
