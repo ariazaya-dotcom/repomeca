@@ -94,6 +94,23 @@ class OrdenTrabajoService:
     def update(id_orden, data):
         cursor = current_app.mysql.connection.cursor()
 
+        campos_permitidos = [
+            'diagnostico',
+            'estado',
+            'fecha_entrega'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            cursor.close()
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
         try:
             cursor.execute("""
                 SELECT estado
@@ -129,21 +146,25 @@ class OrdenTrabajoService:
                         "error": "No se puede finalizar una orden sin servicios registrados"
                     }, 409
 
-            cursor.execute("""
+            asignaciones = ', '.join(
+                f"{campo} = %s" for campo in campos
+            )
+            valores = [data[campo] for campo in campos]
+            valores.append(id_orden)
+
+            cursor.execute(f"""
                 UPDATE ordenes_trabajo
-                SET diagnostico = %s,
-                    estado = %s,
-                    fecha_entrega = %s
+                SET {asignaciones}
                 WHERE id_orden = %s
-            """, (
-                data.get('diagnostico'),
-                nuevo_estado,
-                data.get('fecha_entrega'),
-                id_orden
-            ))
+            """, tuple(valores))
+
+            if cursor.rowcount == 0:
+                current_app.mysql.connection.commit()
+                return {
+                    "mensaje": "La orden existe, pero no había cambios para realizar"
+                }, 200
 
             current_app.mysql.connection.commit()
-
             return {
                 "mensaje": "Orden de trabajo actualizada correctamente"
             }, 200
@@ -156,7 +177,6 @@ class OrdenTrabajoService:
 
         finally:
             cursor.close()
-
     @staticmethod
     def delete(id_orden):
         cursor = current_app.mysql.connection.cursor()
