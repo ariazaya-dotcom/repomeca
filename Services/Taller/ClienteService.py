@@ -92,35 +92,52 @@ class ClienteService:
         finally:
             cursor.close()
 
+   
     @staticmethod
     def update(id_cliente, data):
         cursor = current_app.mysql.connection.cursor()
 
-        sql = """
+        campos_permitidos = [
+            'nombres',
+            'apellidos',
+            'documento',
+            'telefono',
+            'correo',
+            'direccion'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            cursor.close()
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
+        asignaciones = ', '.join(
+            f"{campo} = %s" for campo in campos
+        )
+
+        valores = [data[campo] for campo in campos]
+        valores.append(id_cliente)
+
+        sql = f"""
             UPDATE clientes
-            SET nombres = %s,
-                apellidos = %s,
-                documento = %s,
-                telefono = %s,
-                correo = %s,
-                direccion = %s
+            SET {asignaciones}
             WHERE id_cliente = %s
         """
 
         try:
-            cursor.execute(sql, (
-                data.get('nombres'),
-                data.get('apellidos'),
-                data.get('documento'),
-                data.get('telefono'),
-                data.get('correo'),
-                data.get('direccion'),
-                id_cliente
-            ))
+            cursor.execute(sql, tuple(valores))
 
             if cursor.rowcount == 0:
                 current_app.mysql.connection.rollback()
-                return {"error": "Cliente no encontrado o sin cambios"}, 404
+                return {
+                    "error": "Cliente no encontrado o sin cambios"
+                }, 404
 
             current_app.mysql.connection.commit()
 
@@ -136,6 +153,7 @@ class ClienteService:
 
         finally:
             cursor.close()
+
 
     @staticmethod
     def delete(id_cliente):
