@@ -224,3 +224,7 @@ __marimo__/
 
 # Certificado SSL de Aiven
 ca.pem
+
+# Permitir el codigo fuente Flutter
+!/frontend/lib/
+!/frontend/lib/**
