@@ -77,8 +77,9 @@ def get_swagger_ui(path='index.html'):
     return send_from_directory('swagger-ui', path)
 
 @app.route('/docs-taller', methods=['GET'])
-def get_swagger_taller_ui():
-    return send_from_directory('swagger-ui', 'index.html')
+@app.route('/docs-taller/<path:path>', methods=['GET'])
+def get_swagger_taller_ui(path='index.html'):
+    return send_from_directory('swagger-ui', path)
 
 
 
