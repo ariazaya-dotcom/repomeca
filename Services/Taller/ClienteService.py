@@ -93,6 +93,7 @@ class ClienteService:
             cursor.close()
 
    
+    
     @staticmethod
     def update(id_cliente, data):
         cursor = current_app.mysql.connection.cursor()
@@ -134,9 +135,22 @@ class ClienteService:
             cursor.execute(sql, tuple(valores))
 
             if cursor.rowcount == 0:
+                cursor.execute(
+                    "SELECT id_cliente FROM clientes WHERE id_cliente = %s",
+                    (id_cliente,)
+                )
+
+                cliente = cursor.fetchone()
+
+                if cliente:
+                    current_app.mysql.connection.commit()
+                    return {
+                        "mensaje": "El cliente existe, pero no había cambios para realizar"
+                    }, 200
+
                 current_app.mysql.connection.rollback()
                 return {
-                    "error": "Cliente no encontrado o sin cambios"
+                    "error": "Cliente no encontrado"
                 }, 404
 
             current_app.mysql.connection.commit()
@@ -153,6 +167,7 @@ class ClienteService:
 
         finally:
             cursor.close()
+
 
 
     @staticmethod
