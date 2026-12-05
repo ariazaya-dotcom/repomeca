@@ -1,5 +1,5 @@
 window.onload = function() {
-  const esDocumentacionTaller = window.location.pathname.endsWith('/docs-taller');
+  const esDocumentacionTaller = window.location.pathname.includes('/docs-taller');
   const archivoOpenAPI = esDocumentacionTaller
     ? '../swagger-taller.json'
     : '../swagger.json';
