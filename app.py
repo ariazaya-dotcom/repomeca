@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, send_from_directory, request
+from flask import Flask, jsonify, send_from_directory, request, redirect
 from flask_mysqldb import MySQL
 from Config import Config
 
@@ -72,11 +72,19 @@ def get_swagger_taller_json():
     return send_from_directory('.', 'swagger_taller.json')
 
 @app.route('/docs', methods=['GET'])
+def redirect_docs():
+    return redirect('/docs/')
+
+@app.route('/docs/', methods=['GET'])
 @app.route('/docs/<path:path>', methods=['GET'])
 def get_swagger_ui(path='index.html'):
     return send_from_directory('swagger-ui', path)
 
 @app.route('/docs-taller', methods=['GET'])
+def redirect_docs_taller():
+    return redirect('/docs-taller/')
+
+@app.route('/docs-taller/', methods=['GET'])
 @app.route('/docs-taller/<path:path>', methods=['GET'])
 def get_swagger_taller_ui(path='index.html'):
     return send_from_directory('swagger-ui', path)
