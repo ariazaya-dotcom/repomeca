@@ -81,36 +81,59 @@ class RepuestoService:
     def update(id_repuesto, data):
         cursor = current_app.mysql.connection.cursor()
 
+        campos_permitidos = [
+            'nombre',
+            'descripcion',
+            'referencia',
+            'precio',
+            'stock',
+            'stock_minimo',
+            'estado'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            cursor.close()
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
+        asignaciones = ', '.join(
+            f"{campo} = %s" for campo in campos
+        )
+        valores = [data[campo] for campo in campos]
+        valores.append(id_repuesto)
+
         try:
-            cursor.execute("""
+            cursor.execute(f"""
                 UPDATE repuestos
-                SET nombre = %s,
-                    descripcion = %s,
-                    referencia = %s,
-                    precio = %s,
-                    stock = %s,
-                    stock_minimo = %s,
-                    estado = %s
+                SET {asignaciones}
                 WHERE id_repuesto = %s
-            """, (
-                data.get('nombre'),
-                data.get('descripcion'),
-                data.get('referencia'),
-                data.get('precio'),
-                data.get('stock'),
-                data.get('stock_minimo', 5),
-                data.get('estado', 'Activo'),
-                id_repuesto
-            ))
+            """, tuple(valores))
 
             if cursor.rowcount == 0:
+                cursor.execute(
+                    "SELECT id_repuesto FROM repuestos WHERE id_repuesto = %s",
+                    (id_repuesto,)
+                )
+                repuesto = cursor.fetchone()
+
+                if repuesto:
+                    current_app.mysql.connection.commit()
+                    return {
+                        "mensaje": "El repuesto existe, pero no había cambios para realizar"
+                    }, 200
+
                 current_app.mysql.connection.rollback()
                 return {
-                    "error": "Repuesto no encontrado o sin cambios"
+                    "error": "Repuesto no encontrado"
                 }, 404
 
             current_app.mysql.connection.commit()
-
             return {
                 "mensaje": "Repuesto actualizado correctamente"
             }, 200
@@ -123,7 +146,6 @@ class RepuestoService:
 
         finally:
             cursor.close()
-
     @staticmethod
     def delete(id_repuesto):
         cursor = current_app.mysql.connection.cursor()
