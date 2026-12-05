@@ -17,7 +17,25 @@ API REST desarrollada con Flask y MySQL para administrar clientes, motocicletas,
 - Registro de servicios y repuestos asociados a una orden.
 - Descuento de inventario al registrar repuestos y actualización del costo total de la orden.
 - Consultas de historial, órdenes pendientes, costos y actividad por periodo.
-- API académica original conservada en sus rutas `/api/*`.
+
+
+## Reglas de negocio adicionales
+
+El sistema RepoMeca implementa las siguientes reglas para garantizar la integridad de la información y el correcto funcionamiento del taller:
+
+1. **Documentos únicos de clientes:** no se permite registrar dos clientes con el mismo número de documento.
+2. **Placas únicas:** cada motocicleta debe tener una placa diferente.
+3. **Uso de recursos activos:** solamente se pueden agregar a una orden servicios, mecánicos y repuestos que se encuentren activos.
+4. **Cantidades válidas:** las cantidades de servicios y repuestos deben ser números enteros mayores que cero.
+5. **Control de inventario:** no se permite registrar una cantidad de repuestos superior a las unidades disponibles. Al registrar el repuesto, el sistema descuenta automáticamente la cantidad utilizada.
+
+### Reglas complementarias
+
+- No se pueden agregar servicios ni repuestos a órdenes finalizadas o canceladas.
+- No se permite modificar una orden que ya esté finalizada o cancelada.
+- Una orden no puede finalizarse si no tiene servicios registrados.
+- El costo total de la orden se actualiza automáticamente con los subtotales de servicios y repuestos.
+- No se permite eliminar registros que tengan relaciones asociadas que impidan su eliminación.
 
 ## Requisitos
 
@@ -70,10 +88,8 @@ python app.py
 La API queda disponible en `http://127.0.0.1:5000`.
 
 - Estado: `GET /`
-- Documentación académica: `/docs`.
-- Documentación interactiva del taller: `/docs-taller`.
-- Especificación OpenAPI del taller: `/swagger-taller.json`.
-- Especificación OpenAPI académica: `/swagger.json`.
+- Documentacion interactiva: `/docs-taller/`.
+- Especificacion OpenAPI: `/swagger-taller.json`.
 
 ## Rutas principales del taller
 
