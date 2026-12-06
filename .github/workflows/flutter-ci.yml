@@ -13,7 +13,7 @@ on:
 
 jobs:
   validate:
-    name: Analyze, test and build Flutter web
+    name: Analyze, test and build Flutter web and Android
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -39,6 +39,9 @@ jobs:
 
       - name: Build web release
         run: flutter build web --release
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
 
   backend-syntax:
     name: Validate Flask backend and OpenAPI
