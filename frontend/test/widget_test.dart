@@ -13,4 +13,18 @@ void main() {
     expect(find.text('RepoMeca'), findsOneWidget);
     expect(find.text('Panel de inicio'), findsOneWidget);
   });
+
+  testWidgets('RepoMeca presenta navegación adaptable en móvil',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MyApp());
+    await tester.pump();
+
+    expect(find.byType(Drawer), findsOneWidget);
+    expect(find.text('RepoMeca'), findsOneWidget);
+  });
 }
