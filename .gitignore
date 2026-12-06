@@ -228,3 +228,6 @@ ca.pem
 # Permitir el codigo fuente Flutter
 !/frontend/lib/
 !/frontend/lib/**
+
+# Script temporal para mantenimiento de la base de datos local
+corregir_totales.py
