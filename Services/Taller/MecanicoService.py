@@ -115,7 +115,6 @@ class MecanicoService:
         ]
 
         if not campos:
-            cursor.close()
             return {
                 "error": "Debe enviar al menos un campo para actualizar"
             }, 400
