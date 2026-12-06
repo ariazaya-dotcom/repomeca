@@ -100,7 +100,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           horizontal: 12,
                           vertical: 4,
                         ),
-                        child: ListTile(
+                        child: Material(
+                          color: Colors.transparent,
+                          child: ListTile(
                           selected: activo,
                           selectedTileColor: azul,
                           shape: RoundedRectangleBorder(
@@ -118,6 +120,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             ),
                           ),
                           onTap: () => seleccionarOpcion(index),
+                          ),
                         ),
                       );
                     },
