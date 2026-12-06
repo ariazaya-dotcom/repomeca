@@ -130,3 +130,72 @@ En pruebas manuales anteriores se verificaron las operaciones CRUD de clientes y
 - No ejecutes el SQL de inicialización repetidamente sobre una base con datos.
 - Antes de probar DELETE, usa registros de prueba que no estén relacionados con órdenes.
 - Ejecuta la aplicación desde `app.py`, no desde módulos individuales de rutas.
+
+## Modelo relacional
+
+El modelo del taller utiliza ocho entidades y sus relaciones principales:
+
+```mermaid
+erDiagram
+    CLIENTES ||--o{ MOTOCICLETAS : posee
+    MOTOCICLETAS ||--o{ ORDENES_TRABAJO : ingresa
+    ORDENES_TRABAJO ||--o{ DETALLE_SERVICIOS : contiene
+    SERVICIOS ||--o{ DETALLE_SERVICIOS : corresponde
+    MECANICOS ||--o{ DETALLE_SERVICIOS : realiza
+    ORDENES_TRABAJO ||--o{ DETALLE_REPUESTOS : utiliza
+    REPUESTOS ||--o{ DETALLE_REPUESTOS : registra
+```
+
+El script `db/ADSO3294089.sql` define las claves primarias, claves foráneas y restricciones de unicidad. También crea datos de demostración; los repuestos incluidos en las órdenes de ejemplo se descuentan del inventario inicial.
+
+## Arquitectura por capas
+
+- **Models/Taller:** representa las entidades del taller.
+- **Routes/Taller:** declara las rutas y métodos HTTP.
+- **Controllers/Taller:** recibe las solicitudes, valida la entrada y coordina la respuesta.
+- **Services/Taller:** contiene consultas SQL y reglas de negocio.
+- **Services/dbUtils.py:** serializa los resultados de MySQL para responder en JSON.
+- **app.py:** configura Flask, MySQL, CORS y registra los blueprints.
+
+La aplicación Flutter consume exclusivamente la API mediante `frontend/lib/services/taller_service.dart`; no contiene credenciales ni conexiones directas a MySQL.
+
+## Consultas relacionadas disponibles
+
+La API implementa ocho consultas de negocio:
+
+1. `GET /api/taller/consultas/historial-motocicleta/{id_motocicleta}`
+2. `GET /api/taller/consultas/historial-cliente/{id_cliente}`
+3. `GET /api/taller/consultas/ordenes-pendientes`
+4. `GET /api/taller/consultas/servicios-periodo?desde=AAAA-MM-DD&hasta=AAAA-MM-DD`
+5. `GET /api/taller/consultas/repuestos-orden/{id_orden}`
+6. `GET /api/taller/consultas/mecanicos-orden/{id_orden}`
+7. `GET /api/taller/consultas/costo-orden/{id_orden}`
+8. `GET /api/taller/consultas/motocicletas-pendientes`
+
+## Ejecutar y validar Flutter
+
+Desde la carpeta raíz:
+
+```powershell
+cd frontend
+flutter pub get
+flutter analyze
+flutter test --reporter expanded
+flutter run -d chrome
+```
+
+El panel principal adapta la navegación a pantallas pequeñas mediante un menú lateral desplegable y conserva la barra lateral en pantallas amplias. Los módulos permiten consultar y gestionar los recursos mediante la API.
+
+## Evidencias para la socialización
+
+Antes de la entrega final, captura evidencias propias del entorno funcionando:
+
+- Diagrama entidad-relación y tablas en MySQL.
+- Estructura de carpetas por capas en Flask.
+- Swagger con operaciones y consultas.
+- Una consulta relacionada ejecutada desde Swagger.
+- Registro de una motocicleta desde Flutter y su consulta posterior en la API.
+- Una orden con servicios y repuestos, mostrando el costo calculado y el inventario actualizado.
+- Video corto mostrando el recorrido Flutter → Flask → MySQL.
+
+Las capturas y el video deben generarse durante la demostración real; no se incluyen evidencias ficticias en este repositorio.
