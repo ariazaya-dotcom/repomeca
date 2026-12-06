@@ -186,6 +186,15 @@ class OrdenTrabajoService:
                         "error": "No se puede finalizar una orden sin servicios registrados"
                     }, 409
 
+            if nuevo_estado == 'Cancelada':
+                cursor.execute("""
+                    UPDATE repuestos r
+                    INNER JOIN detalle_repuestos dr
+                        ON r.id_repuesto = dr.id_repuesto
+                    SET r.stock = r.stock + dr.cantidad
+                    WHERE dr.id_orden = %s
+                """, (id_orden,))
+
             asignaciones = ', '.join(
                 f"{campo} = %s" for campo in campos
             )
