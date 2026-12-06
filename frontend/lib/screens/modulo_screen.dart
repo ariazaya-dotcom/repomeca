@@ -1,6 +1,7 @@
 ﻿
 import 'package:material_ui/material_ui.dart';
 import '../services/taller_service.dart';
+import 'orden_detalle_screen.dart';
 
 class CampoModulo {
   final String clave;
@@ -436,6 +437,18 @@ class _ModuloScreenState extends State<ModuloScreen> {
                       resumen.isEmpty ? 'Sin información adicional' : resumen,
                     ),
                   ),
+                  onTap: widget.config.nombre == 'Órdenes de trabajo'
+                      ? () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => OrdenDetalleScreen(
+                                idOrden: registro[widget.config.idKey].toString(),
+                              ),
+                            ),
+                          );
+                        }
+                      : null,
                   trailing: Wrap(
                     spacing: 0,
                     children: [
@@ -644,11 +657,7 @@ class _ConsultasScreenState extends State<ConsultasScreen> {
               margin: const EdgeInsets.only(top: 18),
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: SelectableText(
-                  resultado is String
-                      ? resultado.toString()
-                      : resultado.toString(),
-                ),
+                child: Text(resultado.toString()),
               ),
             ),
         ],
