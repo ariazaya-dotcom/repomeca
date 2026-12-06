@@ -186,7 +186,9 @@ class _OrdenDetalleScreenState extends State<OrdenDetalleScreen> {
                         labelText: 'Seleccionar servicio',
                         border: OutlineInputBorder(),
                       ),
-                      items: serviciosDisponibles.map((elemento) {
+                      items: serviciosDisponibles
+                          .where((elemento) => elemento['estado'] == 'Activo')
+                          .map((elemento) {
                         final item =
                             Map<String, dynamic>.from(elemento);
 
@@ -214,7 +216,9 @@ class _OrdenDetalleScreenState extends State<OrdenDetalleScreen> {
                         labelText: 'Seleccionar mecánico',
                         border: OutlineInputBorder(),
                       ),
-                      items: mecanicosDisponibles.map((elemento) {
+                      items: mecanicosDisponibles
+                          .where((elemento) => elemento['estado'] == 'Activo')
+                          .map((elemento) {
                         final item =
                             Map<String, dynamic>.from(elemento);
 
@@ -316,7 +320,9 @@ class _OrdenDetalleScreenState extends State<OrdenDetalleScreen> {
                         labelText: 'Seleccionar repuesto',
                         border: OutlineInputBorder(),
                       ),
-                      items: repuestosDisponibles.map((elemento) {
+                      items: repuestosDisponibles
+                          .where((elemento) => elemento['estado'] == 'Activo')
+                          .map((elemento) {
                         final item =
                             Map<String, dynamic>.from(elemento);
 

@@ -32,6 +32,7 @@ El sistema RepoMeca implementa las siguientes reglas para garantizar la integrid
 ### Reglas complementarias
 
 - No se pueden agregar servicios ni repuestos a órdenes finalizadas o canceladas.
+- Al cancelar una orden, el inventario de los repuestos asociados se restituye dentro de la misma transacción.
 - No se permite modificar una orden que ya esté finalizada o cancelada.
 - Una orden no puede finalizarse si no tiene servicios registrados.
 - El costo total de la orden se actualiza automáticamente con los subtotales de servicios y repuestos.
@@ -152,8 +153,8 @@ El script `db/ADSO3294089.sql` define las claves primarias, claves foráneas y r
 
 - **Models/Taller:** representa las entidades del taller.
 - **Routes/Taller:** declara las rutas y métodos HTTP.
-- **Controllers/Taller:** recibe las solicitudes, valida la entrada y coordina la respuesta.
-- **Services/Taller:** contiene consultas SQL y reglas de negocio.
+- **Controllers/Taller:** recibe las solicitudes, invoca los servicios y coordina las respuestas HTTP.
+- **Services/Taller:** contiene las consultas SQL, valida los datos y aplica las reglas de negocio.
 - **Services/dbUtils.py:** serializa los resultados de MySQL para responder en JSON.
 - **app.py:** configura Flask, MySQL, CORS y registra los blueprints.
 
@@ -166,7 +167,7 @@ La API implementa ocho consultas de negocio:
 1. `GET /api/taller/consultas/historial-motocicleta/{id_motocicleta}`
 2. `GET /api/taller/consultas/historial-cliente/{id_cliente}`
 3. `GET /api/taller/consultas/ordenes-pendientes`
-4. `GET /api/taller/consultas/servicios-periodo?desde=AAAA-MM-DD&hasta=AAAA-MM-DD`
+4. `GET /api/taller/consultas/servicios-periodo?desde=AAAA-MM-DD&hasta=AAAA-MM-DD` (recaudo de órdenes finalizadas).
 5. `GET /api/taller/consultas/repuestos-orden/{id_orden}`
 6. `GET /api/taller/consultas/mecanicos-orden/{id_orden}`
 7. `GET /api/taller/consultas/costo-orden/{id_orden}`

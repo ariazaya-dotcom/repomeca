@@ -4,14 +4,16 @@ on:
   push:
     branches:
       - avance-api-render-docs
+      - correcciones-finales-repomeca
   pull_request:
     branches:
       - avance-api-render-docs
+      - correcciones-finales-repomeca
   workflow_dispatch:
 
 jobs:
   validate:
-    name: Analyze, test and build Flutter web
+    name: Analyze, test and build Flutter web and Android
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -37,6 +39,9 @@ jobs:
 
       - name: Build web release
         run: flutter build web --release
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
 
   backend-syntax:
     name: Validate Flask backend and OpenAPI

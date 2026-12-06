@@ -4,11 +4,26 @@ import 'package:http/http.dart' as http;
 class TallerService {
   static const String baseUrl =
       'https://repomeca-api.onrender.com/api/taller';
+  static const Duration _timeout = Duration(seconds: 90);
 
   static dynamic _decodificar(http.Response respuesta) {
-    if (respuesta.body.isEmpty) return null;
+    if (respuesta.body.isEmpty) {
+      if (respuesta.statusCode >= 200 && respuesta.statusCode < 300) {
+        return null;
+      }
+      throw Exception(
+        'Error ${respuesta.statusCode}: el servidor devolvió una respuesta vacía',
+      );
+    }
 
-    final datos = jsonDecode(respuesta.body);
+    dynamic datos;
+    try {
+      datos = jsonDecode(respuesta.body);
+    } catch (_) {
+      throw Exception(
+        'El servidor devolvió una respuesta no válida (HTTP ${respuesta.statusCode})',
+      );
+    }
 
     if (respuesta.statusCode >= 200 && respuesta.statusCode < 300) {
       return datos;
@@ -36,7 +51,7 @@ class TallerService {
       uri = uri.replace(queryParameters: parametros);
     }
 
-    final respuesta = await http.get(uri);
+    final respuesta = await http.get(uri).timeout(_timeout);
     return _decodificar(respuesta);
   }
 
@@ -48,7 +63,7 @@ class TallerService {
       Uri.parse('$baseUrl$ruta'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(datos),
-    );
+    ).timeout(_timeout);
 
     return _decodificar(respuesta);
   }
@@ -61,7 +76,7 @@ class TallerService {
       Uri.parse('$baseUrl$ruta'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(datos),
-    );
+    ).timeout(_timeout);
 
     return _decodificar(respuesta);
   }
@@ -69,7 +84,7 @@ class TallerService {
   static Future<dynamic> eliminar(String ruta) async {
     final respuesta = await http.delete(
       Uri.parse('$baseUrl$ruta'),
-    );
+    ).timeout(_timeout);
 
     return _decodificar(respuesta);
   }

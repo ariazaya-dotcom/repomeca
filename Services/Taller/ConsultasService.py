@@ -89,6 +89,7 @@ class ConsultasService:
             INNER JOIN servicios s ON ds.id_servicio = s.id_servicio
             INNER JOIN ordenes_trabajo o ON ds.id_orden = o.id_orden
             WHERE DATE(o.fecha_ingreso) BETWEEN %s AND %s
+              AND o.estado = 'Finalizada'
             GROUP BY s.id_servicio, s.nombre
             ORDER BY cantidad_realizada DESC
         """, (fecha_inicio, fecha_fin))

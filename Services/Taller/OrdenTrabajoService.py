@@ -1,5 +1,6 @@
 
 
+from datetime import datetime
 from flask import current_app
 from Services.dbUtils import serialize_rows, serialize_row
 
@@ -89,6 +90,14 @@ class OrdenTrabajoService:
                 "campos": faltantes
             }, 400
 
+        if type(data['id_motocicleta']) is not int or data['id_motocicleta'] <= 0:
+            return {"error": "El identificador de la motocicleta debe ser un entero mayor que cero"}, 400
+
+        if not isinstance(data['descripcion_problema'], str) or not data['descripcion_problema'].strip():
+            return {"error": "La descripción del problema es obligatoria"}, 400
+
+        data['descripcion_problema'] = data['descripcion_problema'].strip()
+
         cursor = current_app.mysql.connection.cursor()
 
         try:
@@ -141,26 +150,44 @@ class OrdenTrabajoService:
                 "error": "Debe enviar al menos un campo para actualizar"
             }, 400
 
+        if 'fecha_entrega' in data and data['fecha_entrega'] is not None:
+            try:
+                if not isinstance(data['fecha_entrega'], str):
+                    raise ValueError
+                datetime.fromisoformat(data['fecha_entrega'])
+            except ValueError:
+                cursor.close()
+                return {"error": "La fecha de entrega debe tener formato AAAA-MM-DD o ISO 8601"}, 400
+
         try:
             cursor.execute("""
                 SELECT estado
                 FROM ordenes_trabajo
                 WHERE id_orden = %s
+                FOR UPDATE
             """, (id_orden,))
 
             orden = cursor.fetchone()
 
             if not orden:
+                current_app.mysql.connection.rollback()
                 return {"error": "Orden no encontrada"}, 404
 
             estado_actual = orden['estado']
 
             if estado_actual in ('Finalizada', 'Cancelada'):
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "No se puede modificar una orden finalizada o cancelada"
                 }, 409
 
             nuevo_estado = data.get('estado', estado_actual)
+            estados_validos = ('Pendiente', 'En proceso', 'Finalizada', 'Cancelada')
+            if nuevo_estado not in estados_validos:
+                current_app.mysql.connection.rollback()
+                return {
+                    "error": "El estado debe ser Pendiente, En proceso, Finalizada o Cancelada"
+                }, 400
 
             if nuevo_estado == 'Finalizada':
                 cursor.execute("""
@@ -172,9 +199,19 @@ class OrdenTrabajoService:
                 resultado = cursor.fetchone()
 
                 if resultado['cantidad'] == 0:
+                    current_app.mysql.connection.rollback()
                     return {
                         "error": "No se puede finalizar una orden sin servicios registrados"
                     }, 409
+
+            if nuevo_estado == 'Cancelada':
+                cursor.execute("""
+                    UPDATE repuestos r
+                    INNER JOIN detalle_repuestos dr
+                        ON r.id_repuesto = dr.id_repuesto
+                    SET r.stock = r.stock + dr.cantidad
+                    WHERE dr.id_orden = %s
+                """, (id_orden,))
 
             asignaciones = ', '.join(
                 f"{campo} = %s" for campo in campos

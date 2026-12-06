@@ -56,6 +56,14 @@ class MecanicoService:
                 "campos": faltantes
             }, 400
 
+        estado = data.get('estado', 'Activo')
+        if estado not in ('Activo', 'Inactivo'):
+            return {"error": "El estado debe ser Activo o Inactivo"}, 400
+
+        for campo in ('nombres', 'apellidos', 'documento'):
+            if not isinstance(data[campo], str) or not data[campo].strip():
+                return {"error": f"El campo {campo} debe contener texto válido"}, 400
+
         cursor = current_app.mysql.connection.cursor()
 
         sql = """
@@ -71,7 +79,7 @@ class MecanicoService:
                 data['documento'],
                 data.get('telefono'),
                 data.get('especialidad'),
-                data.get('estado', 'Activo')
+                estado
             ))
 
             current_app.mysql.connection.commit()
@@ -92,8 +100,6 @@ class MecanicoService:
 
     @staticmethod
     def update(id_mecanico, data):
-        cursor = current_app.mysql.connection.cursor()
-
         campos_permitidos = [
             'nombres',
             'apellidos',
@@ -109,10 +115,20 @@ class MecanicoService:
         ]
 
         if not campos:
-            cursor.close()
             return {
                 "error": "Debe enviar al menos un campo para actualizar"
             }, 400
+
+        for campo in ('nombres', 'apellidos', 'documento'):
+            if campo in data and (
+                not isinstance(data[campo], str) or not data[campo].strip()
+            ):
+                return {"error": f"El campo {campo} debe contener texto válido"}, 400
+
+        if 'estado' in data and data['estado'] not in ('Activo', 'Inactivo'):
+            return {"error": "El estado debe ser Activo o Inactivo"}, 400
+
+        cursor = current_app.mysql.connection.cursor()
 
         asignaciones = ', '.join(
             f"{campo} = %s" for campo in campos
