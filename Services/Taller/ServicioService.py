@@ -8,28 +8,30 @@ class ServicioService:
     @staticmethod
     def show():
         cursor = current_app.mysql.connection.cursor()
-        cursor.execute("""
-            SELECT *
-            FROM servicios
-            ORDER BY id_servicio DESC
-        """)
-        data = cursor.fetchall()
-        cursor.close()
-
-        return serialize_rows(data)
+        try:
+            cursor.execute("""
+                SELECT *
+                FROM servicios
+                ORDER BY id_servicio DESC
+            """)
+            data = cursor.fetchall()
+            return serialize_rows(data)
+        finally:
+            cursor.close()
 
     @staticmethod
     def get_by_id(id_servicio):
         cursor = current_app.mysql.connection.cursor()
-        cursor.execute("""
-            SELECT *
-            FROM servicios
-            WHERE id_servicio = %s
-        """, (id_servicio,))
-        data = cursor.fetchone()
-        cursor.close()
-
-        return serialize_row(data)
+        try:
+            cursor.execute("""
+                SELECT *
+                FROM servicios
+                WHERE id_servicio = %s
+            """, (id_servicio,))
+            data = cursor.fetchone()
+            return serialize_row(data)
+        finally:
+            cursor.close()
 
     @staticmethod
     def add(data):
@@ -45,6 +47,34 @@ class ServicioService:
                 "campos": faltantes
             }, 400
 
+        if not isinstance(data['nombre'], str) or not data['nombre'].strip():
+            return {"error": "El nombre del servicio no es válido"}, 400
+
+        if len(data['nombre'].strip()) > 100:
+            return {"error": "El nombre no puede superar los 100 caracteres"}, 400
+
+        try:
+            precio = float(data['precio'])
+            if precio <= 0:
+                raise ValueError
+        except (ValueError, TypeError):
+            return {"error": "El precio debe ser un número mayor que cero"}, 400
+
+        duracion = data.get('duracion_estimada')
+
+        if duracion is not None:
+            if type(duracion) is not int or duracion <= 0:
+                return {
+                    "error": "La duración debe ser un entero mayor que cero"
+                }, 400
+
+        estado = data.get('estado', 'Activo')
+
+        if estado not in ('Activo', 'Inactivo'):
+            return {
+                "error": "El estado debe ser Activo o Inactivo"
+            }, 400
+
         cursor = current_app.mysql.connection.cursor()
 
         try:
@@ -53,11 +83,11 @@ class ServicioService:
                 (nombre, descripcion, precio, duracion_estimada, estado)
                 VALUES (%s, %s, %s, %s, %s)
             """, (
-                data['nombre'],
+                data['nombre'].strip(),
                 data.get('descripcion'),
-                data['precio'],
-                data.get('duracion_estimada'),
-                data.get('estado', 'Activo')
+                precio,
+                duracion,
+                estado
             ))
 
             current_app.mysql.connection.commit()
@@ -78,8 +108,6 @@ class ServicioService:
 
     @staticmethod
     def update(id_servicio, data):
-        cursor = current_app.mysql.connection.cursor()
-
         campos_permitidos = [
             'nombre',
             'descripcion',
@@ -94,10 +122,43 @@ class ServicioService:
         ]
 
         if not campos:
-            cursor.close()
             return {
                 "error": "Debe enviar al menos un campo para actualizar"
             }, 400
+
+        if 'nombre' in data:
+            if not isinstance(data['nombre'], str) or not data['nombre'].strip():
+                return {"error": "El nombre del servicio no es válido"}, 400
+
+            if len(data['nombre'].strip()) > 100:
+                return {"error": "El nombre no puede superar los 100 caracteres"}, 400
+
+            data['nombre'] = data['nombre'].strip()
+
+        if 'precio' in data:
+            try:
+                precio = float(data['precio'])
+                if precio <= 0:
+                    raise ValueError
+                data['precio'] = precio
+            except (ValueError, TypeError):
+                return {"error": "El precio debe ser un número mayor que cero"}, 400
+
+        if 'duracion_estimada' in data:
+            duracion = data['duracion_estimada']
+            if duracion is not None:
+                if type(duracion) is not int or duracion <= 0:
+                    return {
+                        "error": "La duración debe ser un entero mayor que cero"
+                    }, 400
+
+        if 'estado' in data:
+            if data['estado'] not in ('Activo', 'Inactivo'):
+                return {
+                    "error": "El estado debe ser Activo o Inactivo"
+                }, 400
+
+        cursor = current_app.mysql.connection.cursor()
 
         asignaciones = ', '.join(
             f"{campo} = %s" for campo in campos
@@ -143,6 +204,7 @@ class ServicioService:
 
         finally:
             cursor.close()
+
     @staticmethod
     def delete(id_servicio):
         cursor = current_app.mysql.connection.cursor()
@@ -154,6 +216,7 @@ class ServicioService:
             """, (id_servicio,))
 
             if cursor.rowcount == 0:
+                current_app.mysql.connection.rollback()
                 return {"error": "Servicio no encontrado"}, 404
 
             current_app.mysql.connection.commit()
