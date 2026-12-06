@@ -244,6 +244,16 @@ VALUES
 (2, 3, 1, 45000, 45000),
 (3, 2, 1, 18000, 18000);
 
+-- Descontar del inventario los repuestos incluidos en las órdenes de ejemplo.
+UPDATE repuestos r
+INNER JOIN (
+    SELECT id_repuesto, SUM(cantidad) AS cantidad_utilizada
+    FROM detalle_repuestos
+    GROUP BY id_repuesto
+) usados ON usados.id_repuesto = r.id_repuesto
+SET r.stock = r.stock - usados.cantidad_utilizada
+WHERE r.stock >= usados.cantidad_utilizada;
+
 -- ==========================================
 -- 17. CONSULTAS DE VERIFICACION
 -- ==========================================
