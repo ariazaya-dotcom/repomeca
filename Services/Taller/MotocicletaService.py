@@ -63,6 +63,11 @@ class MotocicletaService:
         if type(data['id_cliente']) is not int or data['id_cliente'] <= 0:
             return {"error": "El identificador del cliente debe ser un entero mayor que cero"}, 400
 
+        if data.get('anio') is not None and (
+            type(data['anio']) is not int or data['anio'] < 1900 or data['anio'] > 2100
+        ):
+            return {"error": "El año debe ser un entero entre 1900 y 2100"}, 400
+
         for campo in ('placa', 'marca', 'modelo'):
             if not isinstance(data[campo], str) or not data[campo].strip():
                 return {"error": f"El campo {campo} debe contener texto válido"}, 400
@@ -108,8 +113,6 @@ class MotocicletaService:
 
     @staticmethod
     def update(id_motocicleta, data):
-        cursor = current_app.mysql.connection.cursor()
-
         campos_permitidos = [
             'placa',
             'marca',
@@ -141,6 +144,11 @@ class MotocicletaService:
         ):
             return {"error": "El identificador del cliente debe ser un entero mayor que cero"}, 400
 
+        if 'anio' in data and data['anio'] is not None and (
+            type(data['anio']) is not int or data['anio'] < 1900 or data['anio'] > 2100
+        ):
+            return {"error": "El año debe ser un entero entre 1900 y 2100"}, 400
+
         for campo in ('placa', 'marca', 'modelo'):
             if campo in data:
                 if not isinstance(data[campo], str) or not data[campo].strip():
@@ -149,6 +157,8 @@ class MotocicletaService:
 
         if 'placa' in data:
             data['placa'] = data['placa'].upper()
+
+        cursor = current_app.mysql.connection.cursor()
 
         asignaciones = ', '.join(
             f"{campo} = %s" for campo in campos

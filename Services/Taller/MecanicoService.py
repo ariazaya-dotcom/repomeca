@@ -100,8 +100,6 @@ class MecanicoService:
 
     @staticmethod
     def update(id_mecanico, data):
-        cursor = current_app.mysql.connection.cursor()
-
         campos_permitidos = [
             'nombres',
             'apellidos',
@@ -130,6 +128,8 @@ class MecanicoService:
 
         if 'estado' in data and data['estado'] not in ('Activo', 'Inactivo'):
             return {"error": "El estado debe ser Activo o Inactivo"}, 400
+
+        cursor = current_app.mysql.connection.cursor()
 
         asignaciones = ', '.join(
             f"{campo} = %s" for campo in campos
