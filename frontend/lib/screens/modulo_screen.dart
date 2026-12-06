@@ -147,6 +147,7 @@ class ModuloScreen extends StatefulWidget {
 
 class _ModuloScreenState extends State<ModuloScreen> {
   late Future<List<dynamic>> registros;
+  dynamic registroSeleccionado;
   final Color azul = const Color(0xFF1A62FE);
   final Color oscuro = const Color(0xFF0F294A);
 
@@ -402,6 +403,9 @@ class _ModuloScreenState extends State<ModuloScreen> {
             itemCount: lista.length,
             itemBuilder: (context, index) {
               final registro = Map<String, dynamic>.from(lista[index]);
+              final idRegistro = registro[widget.config.idKey];
+              final seleccionado =
+                  registroSeleccionado?.toString() == idRegistro?.toString();
               final titulo = valor(registro, widget.config.tituloKey);
 
               final resumen = widget.config.resumenKeys
@@ -413,9 +417,19 @@ class _ModuloScreenState extends State<ModuloScreen> {
                   .join('  •  ');
 
               return Card(
-                color: Colors.white,
+                color: seleccionado
+                    ? azul.withValues(alpha: 0.10)
+                    : Colors.white,
                 margin: const EdgeInsets.only(bottom: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: ListTile(
+                  selected: seleccionado,
+                  selectedTileColor: azul.withValues(alpha: 0.10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 18,
                     vertical: 8,
@@ -437,18 +451,22 @@ class _ModuloScreenState extends State<ModuloScreen> {
                       resumen.isEmpty ? 'Sin información adicional' : resumen,
                     ),
                   ),
-                  onTap: widget.config.nombre == 'Órdenes de trabajo'
-                      ? () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => OrdenDetalleScreen(
-                                idOrden: registro[widget.config.idKey].toString(),
-                              ),
-                            ),
-                          );
-                        }
-                      : null,
+                  onTap: () {
+                    setState(() {
+                      registroSeleccionado = idRegistro;
+                    });
+
+                    if (widget.config.nombre == 'Órdenes de trabajo') {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => OrdenDetalleScreen(
+                            idOrden: idRegistro.toString(),
+                          ),
+                        ),
+                      );
+                    }
+                  },
                   trailing: Wrap(
                     spacing: 0,
                     children: [
