@@ -31,7 +31,15 @@ class ConsultasService:
             SELECT c.nombres, c.apellidos,
                    mo.placa, mo.marca, mo.modelo,
                    o.id_orden, o.fecha_ingreso, o.estado,
-                   o.costo_total
+                   (
+                       SELECT COALESCE(SUM(ds.subtotal), 0)
+                       FROM detalle_servicios ds
+                       WHERE ds.id_orden = o.id_orden
+                   ) + (
+                       SELECT COALESCE(SUM(dr.subtotal), 0)
+                       FROM detalle_repuestos dr
+                       WHERE dr.id_orden = o.id_orden
+                   ) AS costo_total
             FROM clientes c
             INNER JOIN motocicletas mo ON c.id_cliente = mo.id_cliente
             INNER JOIN ordenes_trabajo o ON mo.id_motocicleta = o.id_motocicleta
@@ -46,7 +54,19 @@ class ConsultasService:
     def ordenes_pendientes():
         cursor = current_app.mysql.connection.cursor()
         cursor.execute("""
-            SELECT o.*, mo.placa, mo.marca, mo.modelo,
+            SELECT o.id_orden, o.id_motocicleta,
+                   o.fecha_ingreso, o.fecha_entrega,
+                   o.descripcion_problema, o.diagnostico, o.estado,
+                   (
+                       SELECT COALESCE(SUM(ds.subtotal), 0)
+                       FROM detalle_servicios ds
+                       WHERE ds.id_orden = o.id_orden
+                   ) + (
+                       SELECT COALESCE(SUM(dr.subtotal), 0)
+                       FROM detalle_repuestos dr
+                       WHERE dr.id_orden = o.id_orden
+                   ) AS costo_total,
+                   mo.placa, mo.marca, mo.modelo,
                    c.nombres, c.apellidos
             FROM ordenes_trabajo o
             INNER JOIN motocicletas mo ON o.id_motocicleta = mo.id_motocicleta
@@ -69,6 +89,7 @@ class ConsultasService:
             INNER JOIN servicios s ON ds.id_servicio = s.id_servicio
             INNER JOIN ordenes_trabajo o ON ds.id_orden = o.id_orden
             WHERE DATE(o.fecha_ingreso) BETWEEN %s AND %s
+              AND o.estado = 'Finalizada'
             GROUP BY s.id_servicio, s.nombre
             ORDER BY cantidad_realizada DESC
         """, (fecha_inicio, fecha_fin))
@@ -108,9 +129,18 @@ class ConsultasService:
     def costo_orden(id_orden):
         cursor = current_app.mysql.connection.cursor()
         cursor.execute("""
-            SELECT id_orden, estado, costo_total
-            FROM ordenes_trabajo
-            WHERE id_orden = %s
+            SELECT o.id_orden, o.estado,
+                   (
+                       SELECT COALESCE(SUM(ds.subtotal), 0)
+                       FROM detalle_servicios ds
+                       WHERE ds.id_orden = o.id_orden
+                   ) + (
+                       SELECT COALESCE(SUM(dr.subtotal), 0)
+                       FROM detalle_repuestos dr
+                       WHERE dr.id_orden = o.id_orden
+                   ) AS costo_total
+            FROM ordenes_trabajo o
+            WHERE o.id_orden = %s
         """, (id_orden,))
         datos = cursor.fetchone()
         cursor.close()

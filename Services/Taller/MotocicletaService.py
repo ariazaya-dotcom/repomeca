@@ -57,6 +57,25 @@ class MotocicletaService:
                 "campos": faltantes
             }, 400
 
+        if type(data['cilindraje']) is not int or data['cilindraje'] <= 0:
+            return {"error": "El cilindraje debe ser un entero mayor que cero"}, 400
+
+        if type(data['id_cliente']) is not int or data['id_cliente'] <= 0:
+            return {"error": "El identificador del cliente debe ser un entero mayor que cero"}, 400
+
+        if data.get('anio') is not None and (
+            type(data['anio']) is not int or data['anio'] < 1901 or data['anio'] > 2100
+        ):
+            return {"error": "El año debe ser un entero entre 1901 y 2100"}, 400
+
+        for campo in ('placa', 'marca', 'modelo'):
+            if not isinstance(data[campo], str) or not data[campo].strip():
+                return {"error": f"El campo {campo} debe contener texto válido"}, 400
+
+        data['placa'] = data['placa'].strip().upper()
+        data['marca'] = data['marca'].strip()
+        data['modelo'] = data['modelo'].strip()
+
         cursor = current_app.mysql.connection.cursor()
 
         sql = """
@@ -94,40 +113,84 @@ class MotocicletaService:
 
     @staticmethod
     def update(id_motocicleta, data):
+        campos_permitidos = [
+            'placa',
+            'marca',
+            'modelo',
+            'cilindraje',
+            'color',
+            'anio',
+            'id_cliente'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
+        if 'cilindraje' in data and (
+            type(data['cilindraje']) is not int or data['cilindraje'] <= 0
+        ):
+            return {"error": "El cilindraje debe ser un entero mayor que cero"}, 400
+
+        if 'id_cliente' in data and (
+            type(data['id_cliente']) is not int or data['id_cliente'] <= 0
+        ):
+            return {"error": "El identificador del cliente debe ser un entero mayor que cero"}, 400
+
+        if 'anio' in data and data['anio'] is not None and (
+            type(data['anio']) is not int or data['anio'] < 1901 or data['anio'] > 2100
+        ):
+            return {"error": "El año debe ser un entero entre 1900 y 2100"}, 400
+
+        for campo in ('placa', 'marca', 'modelo'):
+            if campo in data:
+                if not isinstance(data[campo], str) or not data[campo].strip():
+                    return {"error": f"El campo {campo} debe contener texto válido"}, 400
+                data[campo] = data[campo].strip()
+
+        if 'placa' in data:
+            data['placa'] = data['placa'].upper()
+
         cursor = current_app.mysql.connection.cursor()
 
-        sql = """
-            UPDATE motocicletas
-            SET placa = %s,
-                marca = %s,
-                modelo = %s,
-                cilindraje = %s,
-                color = %s,
-                anio = %s,
-                id_cliente = %s
-            WHERE id_motocicleta = %s
-        """
+        asignaciones = ', '.join(
+            f"{campo} = %s" for campo in campos
+        )
+        valores = [data[campo] for campo in campos]
+        valores.append(id_motocicleta)
 
         try:
-            cursor.execute(sql, (
-                data.get('placa'),
-                data.get('marca'),
-                data.get('modelo'),
-                data.get('cilindraje'),
-                data.get('color'),
-                data.get('anio'),
-                data.get('id_cliente'),
-                id_motocicleta
-            ))
+            cursor.execute(f"""
+                UPDATE motocicletas
+                SET {asignaciones}
+                WHERE id_motocicleta = %s
+            """, tuple(valores))
 
             if cursor.rowcount == 0:
+                cursor.execute(
+                    "SELECT id_motocicleta FROM motocicletas WHERE id_motocicleta = %s",
+                    (id_motocicleta,)
+                )
+                motocicleta = cursor.fetchone()
+
+                if motocicleta:
+                    current_app.mysql.connection.commit()
+                    return {
+                        "mensaje": "La motocicleta existe, pero no había cambios para realizar"
+                    }, 200
+
                 current_app.mysql.connection.rollback()
                 return {
-                    "error": "Motocicleta no encontrada o sin cambios"
+                    "error": "Motocicleta no encontrada"
                 }, 404
 
             current_app.mysql.connection.commit()
-
             return {
                 "mensaje": "Motocicleta actualizada correctamente"
             }, 200
@@ -140,7 +203,6 @@ class MotocicletaService:
 
         finally:
             cursor.close()
-
     @staticmethod
     def delete(id_motocicleta):
         cursor = current_app.mysql.connection.cursor()

@@ -56,6 +56,14 @@ class MecanicoService:
                 "campos": faltantes
             }, 400
 
+        estado = data.get('estado', 'Activo')
+        if estado not in ('Activo', 'Inactivo'):
+            return {"error": "El estado debe ser Activo o Inactivo"}, 400
+
+        for campo in ('nombres', 'apellidos', 'documento'):
+            if not isinstance(data[campo], str) or not data[campo].strip():
+                return {"error": f"El campo {campo} debe contener texto válido"}, 400
+
         cursor = current_app.mysql.connection.cursor()
 
         sql = """
@@ -71,7 +79,7 @@ class MecanicoService:
                 data['documento'],
                 data.get('telefono'),
                 data.get('especialidad'),
-                data.get('estado', 'Activo')
+                estado
             ))
 
             current_app.mysql.connection.commit()
@@ -92,38 +100,68 @@ class MecanicoService:
 
     @staticmethod
     def update(id_mecanico, data):
+        campos_permitidos = [
+            'nombres',
+            'apellidos',
+            'documento',
+            'telefono',
+            'especialidad',
+            'estado'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
+        for campo in ('nombres', 'apellidos', 'documento'):
+            if campo in data and (
+                not isinstance(data[campo], str) or not data[campo].strip()
+            ):
+                return {"error": f"El campo {campo} debe contener texto válido"}, 400
+
+        if 'estado' in data and data['estado'] not in ('Activo', 'Inactivo'):
+            return {"error": "El estado debe ser Activo o Inactivo"}, 400
+
         cursor = current_app.mysql.connection.cursor()
 
-        sql = """
-            UPDATE mecanicos
-            SET nombres = %s,
-                apellidos = %s,
-                documento = %s,
-                telefono = %s,
-                especialidad = %s,
-                estado = %s
-            WHERE id_mecanico = %s
-        """
+        asignaciones = ', '.join(
+            f"{campo} = %s" for campo in campos
+        )
+        valores = [data[campo] for campo in campos]
+        valores.append(id_mecanico)
 
         try:
-            cursor.execute(sql, (
-                data.get('nombres'),
-                data.get('apellidos'),
-                data.get('documento'),
-                data.get('telefono'),
-                data.get('especialidad'),
-                data.get('estado', 'Activo'),
-                id_mecanico
-            ))
+            cursor.execute(f"""
+                UPDATE mecanicos
+                SET {asignaciones}
+                WHERE id_mecanico = %s
+            """, tuple(valores))
 
             if cursor.rowcount == 0:
+                cursor.execute(
+                    "SELECT id_mecanico FROM mecanicos WHERE id_mecanico = %s",
+                    (id_mecanico,)
+                )
+                mecanico = cursor.fetchone()
+
+                if mecanico:
+                    current_app.mysql.connection.commit()
+                    return {
+                        "mensaje": "El mecánico existe, pero no había cambios para realizar"
+                    }, 200
+
                 current_app.mysql.connection.rollback()
                 return {
-                    "error": "Mecánico no encontrado o sin cambios"
+                    "error": "Mecánico no encontrado"
                 }, 404
 
             current_app.mysql.connection.commit()
-
             return {
                 "mensaje": "Mecánico actualizado correctamente"
             }, 200
@@ -136,7 +174,6 @@ class MecanicoService:
 
         finally:
             cursor.close()
-
     @staticmethod
     def delete(id_mecanico):
         cursor = current_app.mysql.connection.cursor()

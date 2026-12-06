@@ -1,0 +1,62 @@
+name: Flutter CI
+
+on:
+  push:
+    branches:
+      - avance-api-render-docs
+      - correcciones-finales-repomeca
+  pull_request:
+    branches:
+      - avance-api-render-docs
+      - correcciones-finales-repomeca
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Analyze, test and build Flutter web and Android
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze
+
+      - name: Run widget tests
+        run: flutter test --reporter expanded
+
+      - name: Build web release
+        run: flutter build web --release
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
+
+  backend-syntax:
+    name: Validate Flask backend and OpenAPI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Compile Python modules
+        run: python -m compileall -q app.py Config.py Controllers Models Routes Services
+
+      - name: Validate OpenAPI JSON
+        run: python -m json.tool swagger_taller.json > /dev/null
