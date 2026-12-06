@@ -26,7 +26,7 @@ void main() {
 
     expect(find.byIcon(Icons.menu), findsOneWidget);
     await tester.tap(find.byIcon(Icons.menu));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.byType(Drawer), findsOneWidget);
     expect(find.text('Clientes'), findsOneWidget);
