@@ -1,3 +1,4 @@
+from datetime import datetime
 from flask import Blueprint, jsonify, request
 from Controllers.Taller.ConsultasController import ConsultasController
 
@@ -30,6 +31,19 @@ def servicios_periodo():
     if not fecha_inicio or not fecha_fin:
         return jsonify({
             'error': 'Debe proporcionar las fechas desde y hasta'
+        }), 400
+
+    try:
+        inicio = datetime.strptime(fecha_inicio, '%Y-%m-%d').date()
+        fin = datetime.strptime(fecha_fin, '%Y-%m-%d').date()
+    except ValueError:
+        return jsonify({
+            'error': 'Las fechas deben tener el formato AAAA-MM-DD'
+        }), 400
+
+    if inicio > fin:
+        return jsonify({
+            'error': 'La fecha inicial no puede ser posterior a la fecha final'
         }), 400
 
     datos = ConsultasController.servicios_periodo(fecha_inicio, fecha_fin)

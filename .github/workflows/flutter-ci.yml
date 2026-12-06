@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - avance-api-render-docs
+      - correcciones-finales-repomeca
   pull_request:
     branches:
       - avance-api-render-docs
+      - correcciones-finales-repomeca
   workflow_dispatch:
 
 jobs:

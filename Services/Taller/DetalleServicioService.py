@@ -49,7 +49,7 @@ class DetalleServicioService:
 
         cantidad = data['cantidad']
 
-        if not isinstance(cantidad, int) or cantidad <= 0:
+        if type(cantidad) is not int or cantidad <= 0:
             return {
                 "error": "La cantidad debe ser un número entero mayor que cero"
             }, 400
