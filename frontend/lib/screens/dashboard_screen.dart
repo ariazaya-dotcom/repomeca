@@ -110,90 +110,131 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: fondo,
-      body: Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final esMovil = constraints.maxWidth < 800;
+
+        return Scaffold(
+          backgroundColor: fondo,
+          appBar: esMovil
+              ? AppBar(
+                  backgroundColor: azulOscuro,
+                  foregroundColor: Colors.white,
+                  title: const Text('RepoMeca'),
+                  actions: [
+                    IconButton(
+                      tooltip: 'Actualizar información',
+                      onPressed: _recargarResumen,
+                      icon: const Icon(Icons.refresh),
+                    ),
+                  ],
+                )
+              : null,
+          drawer: esMovil
+              ? Drawer(
+                  child: Container(
+                    color: azulOscuro,
+                    child: _construirMenu(movil: true),
+                  ),
+                )
+              : null,
+          body: esMovil
+              ? _construirInicio()
+              : Row(
+                  children: [
+                    SizedBox(
+                      width: 245,
+                      child: Container(
+                        color: azulOscuro,
+                        child: _construirMenu(movil: false),
+                      ),
+                    ),
+                    Expanded(
+                      child: seleccion == 0
+                          ? _construirInicio()
+                          : _construirModulo(),
+                    ),
+                  ],
+                ),
+        );
+      },
+    );
+  }
+
+  Widget _construirMenu({required bool movil}) {
+    return SafeArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 245,
-            color: azulOscuro,
+          const Padding(
+            padding: EdgeInsets.all(24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'RepoMeca',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 25,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        'Gestión de taller',
-                        style: TextStyle(color: Colors.white70),
-                      ),
-                    ],
+                Text(
+                  'RepoMeca',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                const Divider(color: Colors.white24),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: opciones.length,
-                    itemBuilder: (context, index) {
-                      final opcion = opciones[index];
-                      final activo = seleccion == index;
-
-                                            return Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 4,
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: ListTile(
-                            selected: activo,
-                            selectedTileColor: azul,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            leading: Icon(
-                              opcion['icono'],
-                              color: Colors.white,
-                            ),
-                            title: Text(
-                              opcion['nombre'],
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                              ),
-                            ),
-                            onTap: () => seleccionarOpcion(index),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Text(
-                    'RepoMeca © 2026',
-                    style: TextStyle(color: Colors.white60),
-                  ),
+                SizedBox(height: 5),
+                Text(
+                  'Gestión de taller',
+                  style: TextStyle(color: Colors.white70),
                 ),
               ],
             ),
           ),
+          const Divider(color: Colors.white24),
           Expanded(
-            child: seleccion == 0
-                ? _construirInicio()
-                : _construirModulo(),
+            child: ListView.builder(
+              itemCount: opciones.length,
+              itemBuilder: (context, index) {
+                final opcion = opciones[index];
+                final activo = seleccion == index;
+
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: ListTile(
+                      selected: activo,
+                      selectedTileColor: azul,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      leading: Icon(
+                        opcion['icono'],
+                        color: Colors.white,
+                      ),
+                      title: Text(
+                        opcion['nombre'],
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                        ),
+                      ),
+                      onTap: () {
+                        if (movil) Navigator.pop(context);
+                        seleccionarOpcion(index);
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.all(20),
+            child: Text(
+              'RepoMeca © 2026',
+              style: TextStyle(color: Colors.white60),
+            ),
           ),
         ],
       ),
