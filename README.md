@@ -32,6 +32,7 @@ El sistema RepoMeca implementa las siguientes reglas para garantizar la integrid
 ### Reglas complementarias
 
 - No se pueden agregar servicios ni repuestos a órdenes finalizadas o canceladas.
+- Al cancelar una orden, el inventario de los repuestos asociados se restituye dentro de la misma transacción.
 - No se permite modificar una orden que ya esté finalizada o cancelada.
 - Una orden no puede finalizarse si no tiene servicios registrados.
 - El costo total de la orden se actualiza automáticamente con los subtotales de servicios y repuestos.
