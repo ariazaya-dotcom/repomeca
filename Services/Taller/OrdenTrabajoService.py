@@ -12,7 +12,19 @@ class OrdenTrabajoService:
 
         try:
             cursor.execute("""
-                SELECT o.*, m.placa, m.marca, m.modelo,
+                SELECT o.id_orden, o.id_motocicleta,
+                       o.fecha_ingreso, o.fecha_entrega,
+                       o.descripcion_problema, o.diagnostico, o.estado,
+                       (
+                           SELECT COALESCE(SUM(ds.subtotal), 0)
+                           FROM detalle_servicios ds
+                           WHERE ds.id_orden = o.id_orden
+                       ) + (
+                           SELECT COALESCE(SUM(dr.subtotal), 0)
+                           FROM detalle_repuestos dr
+                           WHERE dr.id_orden = o.id_orden
+                       ) AS costo_total,
+                       m.placa, m.marca, m.modelo,
                        c.nombres, c.apellidos
                 FROM ordenes_trabajo o
                 INNER JOIN motocicletas m
@@ -34,7 +46,19 @@ class OrdenTrabajoService:
 
         try:
             cursor.execute("""
-                SELECT o.*, m.placa, m.marca, m.modelo,
+                SELECT o.id_orden, o.id_motocicleta,
+                       o.fecha_ingreso, o.fecha_entrega,
+                       o.descripcion_problema, o.diagnostico, o.estado,
+                       (
+                           SELECT COALESCE(SUM(ds.subtotal), 0)
+                           FROM detalle_servicios ds
+                           WHERE ds.id_orden = o.id_orden
+                       ) + (
+                           SELECT COALESCE(SUM(dr.subtotal), 0)
+                           FROM detalle_repuestos dr
+                           WHERE dr.id_orden = o.id_orden
+                       ) AS costo_total,
+                       m.placa, m.marca, m.modelo,
                        c.nombres, c.apellidos
                 FROM ordenes_trabajo o
                 INNER JOIN motocicletas m
