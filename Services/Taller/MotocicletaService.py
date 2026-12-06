@@ -64,9 +64,9 @@ class MotocicletaService:
             return {"error": "El identificador del cliente debe ser un entero mayor que cero"}, 400
 
         if data.get('anio') is not None and (
-            type(data['anio']) is not int or data['anio'] < 1900 or data['anio'] > 2100
+            type(data['anio']) is not int or data['anio'] < 1901 or data['anio'] > 2100
         ):
-            return {"error": "El año debe ser un entero entre 1900 y 2100"}, 400
+            return {"error": "El año debe ser un entero entre 1901 y 2100"}, 400
 
         for campo in ('placa', 'marca', 'modelo'):
             if not isinstance(data[campo], str) or not data[campo].strip():
@@ -144,7 +144,7 @@ class MotocicletaService:
             return {"error": "El identificador del cliente debe ser un entero mayor que cero"}, 400
 
         if 'anio' in data and data['anio'] is not None and (
-            type(data['anio']) is not int or data['anio'] < 1900 or data['anio'] > 2100
+            type(data['anio']) is not int or data['anio'] < 1901 or data['anio'] > 2100
         ):
             return {"error": "El año debe ser un entero entre 1900 y 2100"}, 400
 
