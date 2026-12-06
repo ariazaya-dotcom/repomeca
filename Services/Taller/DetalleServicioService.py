@@ -1,5 +1,6 @@
 
 from flask import current_app
+from Services.dbUtils import serialize_rows
 
 
 class DetalleServicioService:
@@ -8,7 +9,8 @@ class DetalleServicioService:
     def show_by_orden(id_orden):
         cursor = current_app.mysql.connection.cursor()
 
-        cursor.execute("""
+        try:
+            cursor.execute("""
             SELECT ds.*, s.nombre AS servicio,
                    m.nombres AS mecanico_nombres,
                    m.apellidos AS mecanico_apellidos
@@ -20,11 +22,10 @@ class DetalleServicioService:
             WHERE ds.id_orden = %s
             ORDER BY ds.id_detalle_servicio
         """, (id_orden,))
-
-        data = cursor.fetchall()
-        cursor.close()
-
-        return data
+            data = cursor.fetchall()
+            return serialize_rows(data)
+        finally:
+            cursor.close()
 
     @staticmethod
     def add(data):
@@ -66,9 +67,11 @@ class DetalleServicioService:
             orden = cursor.fetchone()
 
             if not orden:
+                current_app.mysql.connection.rollback()
                 return {"error": "Orden no encontrada"}, 404
 
             if orden['estado'] in ('Finalizada', 'Cancelada'):
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "No se pueden agregar servicios a una orden finalizada o cancelada"
                 }, 409
@@ -82,6 +85,7 @@ class DetalleServicioService:
             servicio = cursor.fetchone()
 
             if not servicio or servicio['estado'] != 'Activo':
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "El servicio no existe o está inactivo"
                 }, 404
@@ -95,6 +99,7 @@ class DetalleServicioService:
             mecanico = cursor.fetchone()
 
             if not mecanico or mecanico['estado'] != 'Activo':
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "El mecánico no existe o está inactivo"
                 }, 404

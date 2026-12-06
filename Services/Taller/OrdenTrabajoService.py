@@ -146,21 +146,30 @@ class OrdenTrabajoService:
                 SELECT estado
                 FROM ordenes_trabajo
                 WHERE id_orden = %s
+                FOR UPDATE
             """, (id_orden,))
 
             orden = cursor.fetchone()
 
             if not orden:
+                current_app.mysql.connection.rollback()
                 return {"error": "Orden no encontrada"}, 404
 
             estado_actual = orden['estado']
 
             if estado_actual in ('Finalizada', 'Cancelada'):
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "No se puede modificar una orden finalizada o cancelada"
                 }, 409
 
             nuevo_estado = data.get('estado', estado_actual)
+            estados_validos = ('Pendiente', 'En proceso', 'Finalizada', 'Cancelada')
+            if nuevo_estado not in estados_validos:
+                current_app.mysql.connection.rollback()
+                return {
+                    "error": "El estado debe ser Pendiente, En proceso, Finalizada o Cancelada"
+                }, 400
 
             if nuevo_estado == 'Finalizada':
                 cursor.execute("""
@@ -172,6 +181,7 @@ class OrdenTrabajoService:
                 resultado = cursor.fetchone()
 
                 if resultado['cantidad'] == 0:
+                    current_app.mysql.connection.rollback()
                     return {
                         "error": "No se puede finalizar una orden sin servicios registrados"
                     }, 409

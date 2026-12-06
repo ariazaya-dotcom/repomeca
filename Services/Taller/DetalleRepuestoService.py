@@ -1,5 +1,6 @@
 
 from flask import current_app
+from Services.dbUtils import serialize_rows
 
 
 class DetalleRepuestoService:
@@ -8,7 +9,8 @@ class DetalleRepuestoService:
     def show_by_orden(id_orden):
         cursor = current_app.mysql.connection.cursor()
 
-        cursor.execute("""
+        try:
+            cursor.execute("""
             SELECT dr.*, r.nombre AS repuesto,
                    r.referencia
             FROM detalle_repuestos dr
@@ -17,11 +19,10 @@ class DetalleRepuestoService:
             WHERE dr.id_orden = %s
             ORDER BY dr.id_detalle_repuesto
         """, (id_orden,))
-
-        data = cursor.fetchall()
-        cursor.close()
-
-        return data
+            data = cursor.fetchall()
+            return serialize_rows(data)
+        finally:
+            cursor.close()
 
     @staticmethod
     def add(data):
@@ -62,9 +63,11 @@ class DetalleRepuestoService:
             orden = cursor.fetchone()
 
             if not orden:
+                current_app.mysql.connection.rollback()
                 return {"error": "Orden no encontrada"}, 404
 
             if orden['estado'] in ('Finalizada', 'Cancelada'):
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "No se pueden agregar repuestos a una orden finalizada o cancelada"
                 }, 409
@@ -79,11 +82,13 @@ class DetalleRepuestoService:
             repuesto = cursor.fetchone()
 
             if not repuesto or repuesto['estado'] != 'Activo':
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "El repuesto no existe o está inactivo"
                 }, 404
 
             if repuesto['stock'] < cantidad:
+                current_app.mysql.connection.rollback()
                 return {
                     "error": "Stock insuficiente",
                     "stock_disponible": repuesto['stock']

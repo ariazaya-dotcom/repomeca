@@ -1528,7 +1528,8 @@
         "required": [
           "nombres",
           "apellidos",
-          "documento"
+          "documento",
+          "telefono"
         ],
         "properties": {
           "nombres": {
@@ -1839,7 +1840,8 @@
         "required": [
           "nombre",
           "referencia",
-          "precio"
+          "precio",
+          "stock"
         ],
         "properties": {
           "nombre": {

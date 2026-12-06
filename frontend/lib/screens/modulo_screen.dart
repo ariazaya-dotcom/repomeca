@@ -63,7 +63,7 @@ class ModuloConfig {
             CampoModulo('placa', 'Placa', obligatorio: true),
             CampoModulo('marca', 'Marca', obligatorio: true),
             CampoModulo('modelo', 'Modelo', obligatorio: true),
-            CampoModulo('cilindraje', 'Cilindraje', numerico: true),
+            CampoModulo('cilindraje', 'Cilindraje', numerico: true, obligatorio: true),
             CampoModulo('color', 'Color'),
             CampoModulo('anio', 'Año', numerico: true),
             CampoModulo(
