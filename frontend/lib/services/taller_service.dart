@@ -76,7 +76,7 @@ class TallerService {
       Uri.parse('$baseUrl$ruta'),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(datos),
-    );
+    ).timeout(_timeout);
 
     return _decodificar(respuesta);
   }
