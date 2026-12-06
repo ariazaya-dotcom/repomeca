@@ -29,6 +29,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.byType(Drawer), findsOneWidget);
-    expect(find.text('Clientes'), findsOneWidget);
+    expect(find.text('Gestión de taller'), findsOneWidget);
   });
 }
