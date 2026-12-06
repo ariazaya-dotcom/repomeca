@@ -1,5 +1,5 @@
-﻿
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
+
 import '../services/taller_service.dart';
 import 'orden_detalle_screen.dart';
 
@@ -66,7 +66,12 @@ class ModuloConfig {
             CampoModulo('cilindraje', 'Cilindraje', numerico: true),
             CampoModulo('color', 'Color'),
             CampoModulo('anio', 'Año', numerico: true),
-            CampoModulo('id_cliente', 'ID del cliente', numerico: true, obligatorio: true),
+            CampoModulo(
+              'id_cliente',
+              'ID del cliente',
+              numerico: true,
+              obligatorio: true,
+            ),
           ],
         );
       case 3:
@@ -77,8 +82,17 @@ class ModuloConfig {
           tituloKey: 'id_orden',
           resumenKeys: ['id_motocicleta', 'estado', 'descripcion_problema'],
           campos: [
-            CampoModulo('id_motocicleta', 'ID de la motocicleta', numerico: true, obligatorio: true),
-            CampoModulo('descripcion_problema', 'Descripción del problema', obligatorio: true),
+            CampoModulo(
+              'id_motocicleta',
+              'ID de la motocicleta',
+              numerico: true,
+              obligatorio: true,
+            ),
+            CampoModulo(
+              'descripcion_problema',
+              'Descripción del problema',
+              obligatorio: true,
+            ),
             CampoModulo('diagnostico', 'Diagnóstico'),
             CampoModulo('estado', 'Estado'),
             CampoModulo('fecha_entrega', 'Fecha de entrega (AAAA-MM-DD)'),
@@ -111,7 +125,11 @@ class ModuloConfig {
             CampoModulo('nombre', 'Nombre del servicio', obligatorio: true),
             CampoModulo('descripcion', 'Descripción'),
             CampoModulo('precio', 'Precio', numerico: true, obligatorio: true),
-            CampoModulo('duracion_estimada', 'Duración estimada', numerico: true),
+            CampoModulo(
+              'duracion_estimada',
+              'Duración estimada',
+              numerico: true,
+            ),
             CampoModulo('estado', 'Estado'),
           ],
         );
@@ -121,13 +139,24 @@ class ModuloConfig {
           ruta: '/repuestos',
           idKey: 'id_repuesto',
           tituloKey: 'nombre',
-          resumenKeys: ['referencia', 'precio', 'stock', 'stock_minimo', 'estado'],
+          resumenKeys: [
+            'referencia',
+            'precio',
+            'stock',
+            'stock_minimo',
+            'estado',
+          ],
           campos: [
             CampoModulo('nombre', 'Nombre', obligatorio: true),
             CampoModulo('descripcion', 'Descripción'),
             CampoModulo('referencia', 'Referencia', obligatorio: true),
             CampoModulo('precio', 'Precio', numerico: true, obligatorio: true),
-            CampoModulo('stock', 'Existencias', numerico: true, obligatorio: true),
+            CampoModulo(
+              'stock',
+              'Existencias',
+              numerico: true,
+              obligatorio: true,
+            ),
             CampoModulo('stock_minimo', 'Stock mínimo', numerico: true),
             CampoModulo('estado', 'Estado'),
           ],
@@ -158,9 +187,8 @@ class _ModuloScreenState extends State<ModuloScreen> {
   }
 
   void cargar() {
-    registros = TallerService.consultar(widget.config.ruta).then(
-      TallerService.convertirLista,
-    );
+    registros = TallerService.consultar(widget.config.ruta)
+        .then(TallerService.convertirLista);
   }
 
   void actualizarLista() {
@@ -217,10 +245,7 @@ class _ModuloScreenState extends State<ModuloScreen> {
                         );
                       }),
                       if (error != null)
-                        Text(
-                          error!,
-                          style: const TextStyle(color: Colors.red),
-                        ),
+                        Text(error!, style: const TextStyle(color: Colors.red)),
                     ],
                   ),
                 ),
@@ -235,8 +260,7 @@ class _ModuloScreenState extends State<ModuloScreen> {
                     final datos = <String, dynamic>{};
 
                     for (final campo in widget.config.campos) {
-                      final texto =
-                          controladores[campo.clave]!.text.trim();
+                      final texto = controladores[campo.clave]!.text.trim();
 
                       if (campo.obligatorio && texto.isEmpty) {
                         refrescarDialogo(() {
@@ -265,10 +289,7 @@ class _ModuloScreenState extends State<ModuloScreen> {
 
                     try {
                       if (registro == null) {
-                        await TallerService.crear(
-                          widget.config.ruta,
-                          datos,
-                        );
+                        await TallerService.crear(widget.config.ruta, datos);
                       } else {
                         final id = registro[widget.config.idKey];
                         await TallerService.actualizar(
@@ -314,9 +335,7 @@ class _ModuloScreenState extends State<ModuloScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Eliminar registro'),
-        content: const Text(
-          '¿Seguro que deseas eliminar este registro?',
-        ),
+        content: const Text('¿Seguro que deseas eliminar este registro?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -340,14 +359,12 @@ class _ModuloScreenState extends State<ModuloScreen> {
       if (!mounted) return;
       actualizarLista();
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Registro eliminado')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Registro eliminado')));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
 
@@ -385,7 +402,9 @@ class _ModuloScreenState extends State<ModuloScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text('No se pudo cargar la información:\n${snapshot.error}'),
+                child: Text(
+                  'No se pudo cargar la información:\n${snapshot.error}',
+                ),
               ),
             );
           }
@@ -393,9 +412,7 @@ class _ModuloScreenState extends State<ModuloScreen> {
           final lista = snapshot.data ?? [];
 
           if (lista.isEmpty) {
-            return const Center(
-              child: Text('No hay registros disponibles'),
-            );
+            return const Center(child: Text('No hay registros disponibles'));
           }
 
           return ListView.builder(
@@ -523,9 +540,11 @@ class _ConsultasScreenState extends State<ConsultasScreen> {
     'servicios-periodo': 'Servicios por período',
   };
 
-  bool get requiereId =>
-      !['ordenes-pendientes', 'motocicletas-pendientes', 'servicios-periodo']
-          .contains(consultaSeleccionada);
+  bool get requiereId => ![
+    'ordenes-pendientes',
+    'motocicletas-pendientes',
+    'servicios-periodo',
+  ].contains(consultaSeleccionada);
 
   bool get requiereFechas => consultaSeleccionada == 'servicios-periodo';
 
@@ -548,9 +567,10 @@ class _ConsultasScreenState extends State<ConsultasScreen> {
     });
 
     try {
-      String ruta = '/consultas/${consultaSeleccionada == 'historial-motocicleta'
-          ? 'historial-motocicleta'
-          : consultaSeleccionada == 'historial-cliente'
+      String ruta =
+          '/consultas/${consultaSeleccionada == 'historial-motocicleta'
+              ? 'historial-motocicleta'
+              : consultaSeleccionada == 'historial-cliente'
               ? 'historial-cliente'
               : consultaSeleccionada}';
 
@@ -578,6 +598,104 @@ class _ConsultasScreenState extends State<ConsultasScreen> {
     } finally {
       if (mounted) setState(() => cargando = false);
     }
+  }
+
+  String formatearEtiqueta(String clave) {
+    return clave
+        .replaceAll('_', ' ')
+        .split(' ')
+        .map(
+          (palabra) => palabra.isEmpty
+              ? palabra
+              : '${palabra[0].toUpperCase()}${palabra.substring(1)}',
+        )
+        .join(' ');
+  }
+
+  String formatearValor(dynamic dato) {
+    if (dato == null) return 'No registrado';
+
+    return dato.toString();
+  }
+
+  Widget construirResultado() {
+    final elementos = resultado is List ? resultado as List : [resultado];
+
+    if (elementos.isEmpty) {
+      return const Card(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Text('No se encontraron resultados'),
+        ),
+      );
+    }
+
+    return Column(
+      children: elementos.asMap().entries.map((entrada) {
+        final elemento = entrada.value;
+
+        if (elemento is Map) {
+          final datos = Map<String, dynamic>.from(elemento);
+
+          return Card(
+            margin: const EdgeInsets.only(top: 12),
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Resultado ${entrada.key + 1}',
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0F294A),
+                    ),
+                  ),
+                  const Divider(height: 20),
+                  ...datos.entries.map((campo) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              formatearEtiqueta(campo.key),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF0F294A),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            flex: 3,
+                            child: Text(formatearValor(campo.value)),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+          );
+        }
+
+        return Card(
+          margin: const EdgeInsets.only(top: 12),
+          child: ListTile(
+            leading: const Icon(Icons.description_outlined),
+            title: Text(formatearValor(elemento)),
+          ),
+        );
+      }).toList(),
+    );
   }
 
   @override
@@ -670,14 +788,7 @@ class _ConsultasScreenState extends State<ConsultasScreen> {
               padding: const EdgeInsets.only(top: 16),
               child: Text(error!, style: const TextStyle(color: Colors.red)),
             ),
-          if (resultado != null)
-            Card(
-              margin: const EdgeInsets.only(top: 18),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(resultado.toString()),
-              ),
-            ),
+          if (resultado != null) construirResultado(),
         ],
       ),
     );
