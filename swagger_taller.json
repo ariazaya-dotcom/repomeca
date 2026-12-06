@@ -46,7 +46,14 @@
         "summary": "Listar Clientes",
         "responses": {
           "200": {
-            "description": "Listado obtenido"
+            "description": "Listado obtenido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar Clientes"
@@ -82,13 +89,34 @@
         },
         "responses": {
           "201": {
-            "description": "Registro creado"
+            "description": "Registro creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -111,10 +139,24 @@
         "summary": "Consultar por ID",
         "responses": {
           "200": {
-            "description": "Registro encontrado"
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar por ID"
@@ -150,13 +192,34 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -190,7 +253,14 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
             "description": "Solicitud inválida",
@@ -203,10 +273,24 @@
             }
           },
           "404": {
-            "description": "Registro no encontrado"
+            "description": "Registro no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto con una regla de negocio"
+            "description": "Conflicto con una regla de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Actualizar parcialmente"
@@ -218,13 +302,34 @@
         "summary": "Eliminar registro",
         "responses": {
           "200": {
-            "description": "Eliminado"
+            "description": "Eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Tiene registros relacionados"
+            "description": "Tiene registros relacionados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Eliminar registro"
@@ -238,7 +343,14 @@
         "summary": "Listar Motocicletas",
         "responses": {
           "200": {
-            "description": "Listado obtenido"
+            "description": "Listado obtenido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar Motocicletas"
@@ -275,13 +387,34 @@
         },
         "responses": {
           "201": {
-            "description": "Registro creado"
+            "description": "Registro creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -304,10 +437,24 @@
         "summary": "Consultar por ID",
         "responses": {
           "200": {
-            "description": "Registro encontrado"
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar por ID"
@@ -344,13 +491,34 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -385,7 +553,14 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
             "description": "Solicitud inválida",
@@ -398,10 +573,24 @@
             }
           },
           "404": {
-            "description": "Registro no encontrado"
+            "description": "Registro no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto con una regla de negocio"
+            "description": "Conflicto con una regla de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Actualizar parcialmente"
@@ -413,13 +602,34 @@
         "summary": "Eliminar registro",
         "responses": {
           "200": {
-            "description": "Eliminado"
+            "description": "Eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Tiene registros relacionados"
+            "description": "Tiene registros relacionados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Eliminar registro"
@@ -433,7 +643,14 @@
         "summary": "Listar Mecánicos",
         "responses": {
           "200": {
-            "description": "Listado obtenido"
+            "description": "Listado obtenido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar Mecánicos"
@@ -469,13 +686,34 @@
         },
         "responses": {
           "201": {
-            "description": "Registro creado"
+            "description": "Registro creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -498,10 +736,24 @@
         "summary": "Consultar por ID",
         "responses": {
           "200": {
-            "description": "Registro encontrado"
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar por ID"
@@ -537,13 +789,34 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -577,7 +850,14 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
             "description": "Solicitud inválida",
@@ -590,10 +870,24 @@
             }
           },
           "404": {
-            "description": "Registro no encontrado"
+            "description": "Registro no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto con una regla de negocio"
+            "description": "Conflicto con una regla de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Actualizar parcialmente"
@@ -605,13 +899,34 @@
         "summary": "Eliminar registro",
         "responses": {
           "200": {
-            "description": "Eliminado"
+            "description": "Eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Tiene registros relacionados"
+            "description": "Tiene registros relacionados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Eliminar registro"
@@ -625,7 +940,14 @@
         "summary": "Listar Servicios",
         "responses": {
           "200": {
-            "description": "Listado obtenido"
+            "description": "Listado obtenido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar Servicios"
@@ -660,13 +982,34 @@
         },
         "responses": {
           "201": {
-            "description": "Registro creado"
+            "description": "Registro creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -689,10 +1032,24 @@
         "summary": "Consultar por ID",
         "responses": {
           "200": {
-            "description": "Registro encontrado"
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar por ID"
@@ -727,13 +1084,34 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -766,7 +1144,14 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
             "description": "Solicitud inválida",
@@ -779,10 +1164,24 @@
             }
           },
           "404": {
-            "description": "Registro no encontrado"
+            "description": "Registro no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto con una regla de negocio"
+            "description": "Conflicto con una regla de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Actualizar parcialmente"
@@ -794,13 +1193,34 @@
         "summary": "Eliminar registro",
         "responses": {
           "200": {
-            "description": "Eliminado"
+            "description": "Eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Tiene registros relacionados"
+            "description": "Tiene registros relacionados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Eliminar registro"
@@ -814,7 +1234,14 @@
         "summary": "Listar Repuestos",
         "responses": {
           "200": {
-            "description": "Listado obtenido"
+            "description": "Listado obtenido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar Repuestos"
@@ -851,13 +1278,34 @@
         },
         "responses": {
           "201": {
-            "description": "Registro creado"
+            "description": "Registro creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -880,10 +1328,24 @@
         "summary": "Consultar por ID",
         "responses": {
           "200": {
-            "description": "Registro encontrado"
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar por ID"
@@ -920,13 +1382,34 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -961,7 +1444,14 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
             "description": "Solicitud inválida",
@@ -974,10 +1464,24 @@
             }
           },
           "404": {
-            "description": "Registro no encontrado"
+            "description": "Registro no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto con una regla de negocio"
+            "description": "Conflicto con una regla de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Actualizar parcialmente"
@@ -989,13 +1493,34 @@
         "summary": "Eliminar registro",
         "responses": {
           "200": {
-            "description": "Eliminado"
+            "description": "Eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Tiene registros relacionados"
+            "description": "Tiene registros relacionados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Eliminar registro"
@@ -1009,7 +1534,14 @@
         "summary": "Listar Órdenes de trabajo",
         "responses": {
           "200": {
-            "description": "Listado obtenido"
+            "description": "Listado obtenido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar Órdenes de trabajo"
@@ -1042,13 +1574,34 @@
         },
         "responses": {
           "201": {
-            "description": "Registro creado"
+            "description": "Registro creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1071,10 +1624,24 @@
         "summary": "Consultar por ID",
         "responses": {
           "200": {
-            "description": "Registro encontrado"
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar por ID"
@@ -1107,13 +1674,34 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -1144,7 +1732,14 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizado"
+            "description": "Actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
             "description": "Solicitud inválida",
@@ -1157,10 +1752,24 @@
             }
           },
           "404": {
-            "description": "Registro no encontrado"
+            "description": "Registro no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto con una regla de negocio"
+            "description": "Conflicto con una regla de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Actualizar parcialmente"
@@ -1172,13 +1781,34 @@
         "summary": "Eliminar registro",
         "responses": {
           "200": {
-            "description": "Eliminado"
+            "description": "Eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Tiene registros relacionados"
+            "description": "Tiene registros relacionados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Eliminar registro"
@@ -1214,16 +1844,44 @@
         },
         "responses": {
           "201": {
-            "description": "Servicio agregado y costo recalculado"
+            "description": "Servicio agregado y costo recalculado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "Referencia no encontrada"
+            "description": "Referencia no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Conflicto"
+            "description": "Conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Agregar servicio a una orden"
@@ -1247,7 +1905,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Detalles obtenidos"
+            "description": "Detalles obtenidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar servicios por orden"
@@ -1281,16 +1946,44 @@
         },
         "responses": {
           "201": {
-            "description": "Repuesto agregado, inventario y costo actualizados"
+            "description": "Repuesto agregado, inventario y costo actualizados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Datos inválidos"
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "Referencia no encontrada"
+            "description": "Referencia no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Stock insuficiente o conflicto"
+            "description": "Stock insuficiente o conflicto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Agregar repuesto a una orden y descontar inventario"
@@ -1314,7 +2007,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Detalles obtenidos"
+            "description": "Detalles obtenidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Consultar repuestos por orden"
@@ -1338,10 +2038,24 @@
         ],
         "responses": {
           "200": {
-            "description": "Consulta realizada"
+            "description": "Consulta realizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Historial de una motocicleta"
@@ -1365,10 +2079,24 @@
         ],
         "responses": {
           "200": {
-            "description": "Consulta realizada"
+            "description": "Consulta realizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Historial de un cliente"
@@ -1392,10 +2120,24 @@
         ],
         "responses": {
           "200": {
-            "description": "Consulta realizada"
+            "description": "Consulta realizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Repuestos asociados a una orden"
@@ -1419,10 +2161,24 @@
         ],
         "responses": {
           "200": {
-            "description": "Consulta realizada"
+            "description": "Consulta realizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Mecánicos asociados a una orden"
@@ -1446,10 +2202,24 @@
         ],
         "responses": {
           "200": {
-            "description": "Consulta realizada"
+            "description": "Consulta realizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
           },
           "404": {
-            "description": "No encontrado"
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Costo total de una orden"
@@ -1463,7 +2233,14 @@
         "summary": "Listar órdenes pendientes y en proceso",
         "responses": {
           "200": {
-            "description": "Consulta realizada"
+            "description": "Consulta realizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar órdenes pendientes y en proceso"
@@ -1477,7 +2254,14 @@
         "summary": "Listar motocicletas con órdenes pendientes",
         "responses": {
           "200": {
-            "description": "Consulta realizada"
+            "description": "Consulta realizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           }
         },
         "description": "Listar motocicletas con órdenes pendientes"
@@ -1511,10 +2295,24 @@
         ],
         "responses": {
           "200": {
-            "description": "Resumen del periodo"
+            "description": "Resumen del periodo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessListResponse"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Faltan fechas"
+            "description": "Faltan fechas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "description": "Resumen de servicios por periodo"
@@ -2044,6 +2842,65 @@
               "type": "string"
             }
           }
+        },
+        "additionalProperties": true
+      },
+      "SuccessResponse": {
+        "type": "object",
+        "description": "Respuesta exitosa de una operación de la API.",
+        "properties": {
+          "mensaje": {
+            "type": "string",
+            "example": "Operación realizada correctamente"
+          },
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "id_cliente": {
+            "type": "integer",
+            "example": 1
+          },
+          "id_motocicleta": {
+            "type": "integer",
+            "example": 1
+          },
+          "id_mecanico": {
+            "type": "integer",
+            "example": 1
+          },
+          "id_servicio": {
+            "type": "integer",
+            "example": 1
+          },
+          "id_repuesto": {
+            "type": "integer",
+            "example": 1
+          },
+          "id_orden": {
+            "type": "integer",
+            "example": 1
+          },
+          "subtotal": {
+            "type": "number",
+            "example": 45000
+          },
+          "stock_restante": {
+            "type": "integer",
+            "example": 8
+          },
+          "costo_total": {
+            "type": "number",
+            "example": 80000
+          }
+        },
+        "additionalProperties": true
+      },
+      "SuccessListResponse": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": true
         }
       }
     }
