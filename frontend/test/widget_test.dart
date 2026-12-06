@@ -24,7 +24,11 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pump();
 
+    expect(find.byIcon(Icons.menu), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+
     expect(find.byType(Drawer), findsOneWidget);
-    expect(find.text('RepoMeca'), findsOneWidget);
+    expect(find.text('Clientes'), findsOneWidget);
   });
 }
