@@ -47,6 +47,12 @@ class DetalleServicioService:
                 "campos": faltantes
             }, 400
 
+        for campo in ["id_orden","id_servicio","id_mecanico"]:
+            if type(data[campo]) is not int or data[campo] <= 0:
+                return {
+                    "error": f"El campo {campo} debe ser un entero mayor que cero"
+                }, 400
+
         cantidad = data['cantidad']
 
         if type(cantidad) is not int or cantidad <= 0:

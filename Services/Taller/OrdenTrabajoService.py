@@ -1,5 +1,6 @@
 
 
+from datetime import datetime
 from flask import current_app
 from Services.dbUtils import serialize_rows, serialize_row
 
@@ -89,6 +90,14 @@ class OrdenTrabajoService:
                 "campos": faltantes
             }, 400
 
+        if type(data['id_motocicleta']) is not int or data['id_motocicleta'] <= 0:
+            return {"error": "El identificador de la motocicleta debe ser un entero mayor que cero"}, 400
+
+        if not isinstance(data['descripcion_problema'], str) or not data['descripcion_problema'].strip():
+            return {"error": "La descripción del problema es obligatoria"}, 400
+
+        data['descripcion_problema'] = data['descripcion_problema'].strip()
+
         cursor = current_app.mysql.connection.cursor()
 
         try:
@@ -140,6 +149,15 @@ class OrdenTrabajoService:
             return {
                 "error": "Debe enviar al menos un campo para actualizar"
             }, 400
+
+        if 'fecha_entrega' in data and data['fecha_entrega'] is not None:
+            try:
+                if not isinstance(data['fecha_entrega'], str):
+                    raise ValueError
+                datetime.fromisoformat(data['fecha_entrega'])
+            except ValueError:
+                cursor.close()
+                return {"error": "La fecha de entrega debe tener formato AAAA-MM-DD o ISO 8601"}, 400
 
         try:
             cursor.execute("""
