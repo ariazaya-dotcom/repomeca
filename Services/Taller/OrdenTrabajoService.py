@@ -1,4 +1,5 @@
 
+
 from flask import current_app
 from Services.dbUtils import serialize_rows, serialize_row
 
@@ -9,41 +10,69 @@ class OrdenTrabajoService:
     def show():
         cursor = current_app.mysql.connection.cursor()
 
-        cursor.execute("""
-            SELECT o.*, m.placa, m.marca, m.modelo,
-                   c.nombres, c.apellidos
-            FROM ordenes_trabajo o
-            INNER JOIN motocicletas m
-                ON o.id_motocicleta = m.id_motocicleta
-            INNER JOIN clientes c
-                ON m.id_cliente = c.id_cliente
-            ORDER BY o.id_orden DESC
-        """)
+        try:
+            cursor.execute("""
+                SELECT o.id_orden, o.id_motocicleta,
+                       o.fecha_ingreso, o.fecha_entrega,
+                       o.descripcion_problema, o.diagnostico, o.estado,
+                       (
+                           SELECT COALESCE(SUM(ds.subtotal), 0)
+                           FROM detalle_servicios ds
+                           WHERE ds.id_orden = o.id_orden
+                       ) + (
+                           SELECT COALESCE(SUM(dr.subtotal), 0)
+                           FROM detalle_repuestos dr
+                           WHERE dr.id_orden = o.id_orden
+                       ) AS costo_total,
+                       m.placa, m.marca, m.modelo,
+                       c.nombres, c.apellidos
+                FROM ordenes_trabajo o
+                INNER JOIN motocicletas m
+                    ON o.id_motocicleta = m.id_motocicleta
+                INNER JOIN clientes c
+                    ON m.id_cliente = c.id_cliente
+                ORDER BY o.id_orden DESC
+            """)
 
-        data = cursor.fetchall()
-        cursor.close()
+            data = cursor.fetchall()
+            return serialize_rows(data)
 
-        return serialize_rows(data)
+        finally:
+            cursor.close()
 
     @staticmethod
     def get_by_id(id_orden):
         cursor = current_app.mysql.connection.cursor()
 
-        cursor.execute("""
-            SELECT o.*, m.placa, m.marca, m.modelo,
-                   c.nombres, c.apellidos
-            FROM ordenes_trabajo o
-            INNER JOIN motocicletas m
-                ON o.id_motocicleta = m.id_motocicleta
-            INNER JOIN clientes c
-                ON m.id_cliente = c.id_cliente
-            WHERE o.id_orden = %s
-        """, (id_orden,))
+        try:
+            cursor.execute("""
+                SELECT o.id_orden, o.id_motocicleta,
+                       o.fecha_ingreso, o.fecha_entrega,
+                       o.descripcion_problema, o.diagnostico, o.estado,
+                       (
+                           SELECT COALESCE(SUM(ds.subtotal), 0)
+                           FROM detalle_servicios ds
+                           WHERE ds.id_orden = o.id_orden
+                       ) + (
+                           SELECT COALESCE(SUM(dr.subtotal), 0)
+                           FROM detalle_repuestos dr
+                           WHERE dr.id_orden = o.id_orden
+                       ) AS costo_total,
+                       m.placa, m.marca, m.modelo,
+                       c.nombres, c.apellidos
+                FROM ordenes_trabajo o
+                INNER JOIN motocicletas m
+                    ON o.id_motocicleta = m.id_motocicleta
+                INNER JOIN clientes c
+                    ON m.id_cliente = c.id_cliente
+                WHERE o.id_orden = %s
+            """, (id_orden,))
 
-        data = cursor.fetchone()
-        cursor.close()
+            data = cursor.fetchone()
+            return serialize_row(data)
 
-        return serialize_row(data)
+        finally:
+            cursor.close()
 
     @staticmethod
     def add(data):
@@ -83,6 +112,7 @@ class OrdenTrabajoService:
 
         except Exception:
             current_app.mysql.connection.rollback()
+
             return {
                 "error": "No fue posible registrar la orden. Verifique que la motocicleta exista."
             }, 409
@@ -93,6 +123,23 @@ class OrdenTrabajoService:
     @staticmethod
     def update(id_orden, data):
         cursor = current_app.mysql.connection.cursor()
+
+        campos_permitidos = [
+            'diagnostico',
+            'estado',
+            'fecha_entrega'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            cursor.close()
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
 
         try:
             cursor.execute("""
@@ -129,18 +176,18 @@ class OrdenTrabajoService:
                         "error": "No se puede finalizar una orden sin servicios registrados"
                     }, 409
 
-            cursor.execute("""
+            asignaciones = ', '.join(
+                f"{campo} = %s" for campo in campos
+            )
+
+            valores = [data[campo] for campo in campos]
+            valores.append(id_orden)
+
+            cursor.execute(f"""
                 UPDATE ordenes_trabajo
-                SET diagnostico = %s,
-                    estado = %s,
-                    fecha_entrega = %s
+                SET {asignaciones}
                 WHERE id_orden = %s
-            """, (
-                data.get('diagnostico'),
-                nuevo_estado,
-                data.get('fecha_entrega'),
-                id_orden
-            ))
+            """, tuple(valores))
 
             current_app.mysql.connection.commit()
 
@@ -150,6 +197,7 @@ class OrdenTrabajoService:
 
         except Exception:
             current_app.mysql.connection.rollback()
+
             return {
                 "error": "No fue posible actualizar la orden"
             }, 409
@@ -168,6 +216,7 @@ class OrdenTrabajoService:
             """, (id_orden,))
 
             if cursor.rowcount == 0:
+                current_app.mysql.connection.rollback()
                 return {"error": "Orden no encontrada"}, 404
 
             current_app.mysql.connection.commit()
@@ -178,6 +227,7 @@ class OrdenTrabajoService:
 
         except Exception:
             current_app.mysql.connection.rollback()
+
             return {
                 "error": "No se puede eliminar la orden porque tiene detalles asociados"
             }, 409

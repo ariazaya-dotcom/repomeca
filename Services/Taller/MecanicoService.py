@@ -94,36 +94,58 @@ class MecanicoService:
     def update(id_mecanico, data):
         cursor = current_app.mysql.connection.cursor()
 
-        sql = """
-            UPDATE mecanicos
-            SET nombres = %s,
-                apellidos = %s,
-                documento = %s,
-                telefono = %s,
-                especialidad = %s,
-                estado = %s
-            WHERE id_mecanico = %s
-        """
+        campos_permitidos = [
+            'nombres',
+            'apellidos',
+            'documento',
+            'telefono',
+            'especialidad',
+            'estado'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            cursor.close()
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
+        asignaciones = ', '.join(
+            f"{campo} = %s" for campo in campos
+        )
+        valores = [data[campo] for campo in campos]
+        valores.append(id_mecanico)
 
         try:
-            cursor.execute(sql, (
-                data.get('nombres'),
-                data.get('apellidos'),
-                data.get('documento'),
-                data.get('telefono'),
-                data.get('especialidad'),
-                data.get('estado', 'Activo'),
-                id_mecanico
-            ))
+            cursor.execute(f"""
+                UPDATE mecanicos
+                SET {asignaciones}
+                WHERE id_mecanico = %s
+            """, tuple(valores))
 
             if cursor.rowcount == 0:
+                cursor.execute(
+                    "SELECT id_mecanico FROM mecanicos WHERE id_mecanico = %s",
+                    (id_mecanico,)
+                )
+                mecanico = cursor.fetchone()
+
+                if mecanico:
+                    current_app.mysql.connection.commit()
+                    return {
+                        "mensaje": "El mecánico existe, pero no había cambios para realizar"
+                    }, 200
+
                 current_app.mysql.connection.rollback()
                 return {
-                    "error": "Mecánico no encontrado o sin cambios"
+                    "error": "Mecánico no encontrado"
                 }, 404
 
             current_app.mysql.connection.commit()
-
             return {
                 "mensaje": "Mecánico actualizado correctamente"
             }, 200
@@ -136,7 +158,6 @@ class MecanicoService:
 
         finally:
             cursor.close()
-
     @staticmethod
     def delete(id_mecanico):
         cursor = current_app.mysql.connection.cursor()

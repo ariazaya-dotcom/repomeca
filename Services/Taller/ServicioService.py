@@ -80,32 +80,57 @@ class ServicioService:
     def update(id_servicio, data):
         cursor = current_app.mysql.connection.cursor()
 
+        campos_permitidos = [
+            'nombre',
+            'descripcion',
+            'precio',
+            'duracion_estimada',
+            'estado'
+        ]
+
+        campos = [
+            campo for campo in campos_permitidos
+            if campo in data
+        ]
+
+        if not campos:
+            cursor.close()
+            return {
+                "error": "Debe enviar al menos un campo para actualizar"
+            }, 400
+
+        asignaciones = ', '.join(
+            f"{campo} = %s" for campo in campos
+        )
+        valores = [data[campo] for campo in campos]
+        valores.append(id_servicio)
+
         try:
-            cursor.execute("""
+            cursor.execute(f"""
                 UPDATE servicios
-                SET nombre = %s,
-                    descripcion = %s,
-                    precio = %s,
-                    duracion_estimada = %s,
-                    estado = %s
+                SET {asignaciones}
                 WHERE id_servicio = %s
-            """, (
-                data.get('nombre'),
-                data.get('descripcion'),
-                data.get('precio'),
-                data.get('duracion_estimada'),
-                data.get('estado', 'Activo'),
-                id_servicio
-            ))
+            """, tuple(valores))
 
             if cursor.rowcount == 0:
+                cursor.execute(
+                    "SELECT id_servicio FROM servicios WHERE id_servicio = %s",
+                    (id_servicio,)
+                )
+                servicio = cursor.fetchone()
+
+                if servicio:
+                    current_app.mysql.connection.commit()
+                    return {
+                        "mensaje": "El servicio existe, pero no había cambios para realizar"
+                    }, 200
+
                 current_app.mysql.connection.rollback()
                 return {
-                    "error": "Servicio no encontrado o sin cambios"
+                    "error": "Servicio no encontrado"
                 }, 404
 
             current_app.mysql.connection.commit()
-
             return {
                 "mensaje": "Servicio actualizado correctamente"
             }, 200
@@ -118,7 +143,6 @@ class ServicioService:
 
         finally:
             cursor.close()
-
     @staticmethod
     def delete(id_servicio):
         cursor = current_app.mysql.connection.cursor()
